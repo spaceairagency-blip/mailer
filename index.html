@@ -5,324 +5,368 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ProMailer — Email Marketing Suite</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-:root {
-  --bg: #0a0a0f;
-  --surface: #111118;
-  --surface2: #1a1a25;
-  --surface3: #22223a;
-  --accent: #7c5cfc;
-  --accent2: #fc5c7c;
-  --accent3: #5cfcb4;
-  --text: #e8e8f0;
-  --text2: #888899;
-  --border: rgba(124,92,252,0.18);
-  --border2: rgba(255,255,255,0.07);
-  --glow: 0 0 30px rgba(124,92,252,0.25);
-  --radius: 14px;
-  --sidebar: 240px;
+:root{
+  --bg:#0a0a0f;--surface:#111118;--surface2:#1a1a25;--surface3:#22223a;
+  --accent:#7c5cfc;--accent2:#fc5c7c;--accent3:#5cfcb4;
+  --text:#e8e8f0;--text2:#888899;
+  --border:rgba(124,92,252,0.18);--border2:rgba(255,255,255,0.07);
+  --glow:0 0 30px rgba(124,92,252,0.25);--radius:14px;--sidebar:240px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
 body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;display:flex;height:100vh;overflow:hidden}
-/* ─── SIDEBAR ─── */
-#sidebar{width:var(--sidebar);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;transition:.3s}
-.logo{padding:22px 20px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border2)}
-.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:grid;place-items:center;font-size:16px}
-.logo-text{font-size:1.05rem;font-weight:800;letter-spacing:-0.5px}
+
+/* ── SIDEBAR ── */
+#sidebar{width:var(--sidebar);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;transition:transform .3s;z-index:200}
+.logo{padding:20px 18px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border2)}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:grid;place-items:center;color:#fff;font-size:15px}
+.logo-text{font-size:1.05rem;font-weight:800;letter-spacing:-.5px}
 .logo-text span{color:var(--accent)}
 nav{padding:12px 10px;flex:1;overflow-y:auto}
-.nav-section{margin-bottom:18px}
-.nav-label{font-size:0.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text2);padding:0 10px;margin-bottom:6px}
-.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:0.83rem;font-weight:600;color:var(--text2);transition:.2s;position:relative;user-select:none}
+.nav-section{margin-bottom:16px}
+.nav-label{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text2);padding:0 10px;margin-bottom:5px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--text2);transition:.2s;user-select:none}
 .nav-item:hover{background:var(--surface2);color:var(--text)}
 .nav-item.active{background:linear-gradient(135deg,rgba(124,92,252,.25),rgba(252,92,124,.12));color:var(--text);box-shadow:inset 1px 0 0 var(--accent)}
-.nav-item .icon{font-size:1rem;width:20px;text-align:center}
-.nav-item .badge{margin-left:auto;background:var(--accent2);color:#fff;font-size:0.6rem;font-weight:700;padding:2px 6px;border-radius:20px}
-.sidebar-stats{padding:14px;border-top:1px solid var(--border2);display:flex;flex-direction:column;gap:8px}
+.nav-item .ni{width:18px;text-align:center;font-size:.85rem}
+.nav-item .badge{margin-left:auto;background:var(--accent2);color:#fff;font-size:.58rem;font-weight:700;padding:2px 6px;border-radius:20px}
+.sidebar-stats{padding:12px;border-top:1px solid var(--border2);display:flex;flex-direction:column;gap:8px}
 .stat-mini{background:var(--surface2);border-radius:10px;padding:10px 12px}
-.stat-mini .label{font-size:0.65rem;color:var(--text2);font-weight:600;letter-spacing:1px;text-transform:uppercase}
-.stat-mini .val{font-size:1.1rem;font-weight:800;margin-top:2px}
+.stat-mini .slabel{font-size:.62rem;color:var(--text2);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.stat-mini .val{font-size:1.05rem;font-weight:800;margin-top:2px}
 .stat-mini.green .val{color:var(--accent3)}
 .stat-mini.purple .val{color:var(--accent)}
-/* ─── MAIN ─── */
-#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-#topbar{height:54px;background:var(--surface);border-bottom:1px solid var(--border2);display:flex;align-items:center;padding:0 22px;gap:12px;flex-shrink:0}
-.topbar-title{font-size:1rem;font-weight:800;flex:1}
-.btn{padding:8px 16px;border-radius:9px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:0.78rem;transition:.2s;letter-spacing:.3px}
+
+/* ── MAIN ── */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#topbar{height:54px;background:var(--surface);border-bottom:1px solid var(--border2);display:flex;align-items:center;padding:0 18px;gap:10px;flex-shrink:0}
+#menu-toggle{display:none;background:none;border:none;color:var(--text2);font-size:1.1rem;cursor:pointer;padding:4px 7px;border-radius:7px}
+#menu-toggle:hover{background:var(--surface2);color:var(--text)}
+.topbar-title{font-size:.95rem;font-weight:800;flex:1}
+.btn{padding:7px 14px;border-radius:9px;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:.76rem;transition:.2s;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:var(--glow)}
 .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:none}
 .btn-ghost{background:var(--surface2);color:var(--text2);border:1px solid var(--border2)}
 .btn-ghost:hover{color:var(--text);border-color:var(--border)}
 .btn-danger{background:rgba(252,92,124,.15);color:var(--accent2);border:1px solid rgba(252,92,124,.3)}
 .btn-success{background:rgba(92,252,180,.12);color:var(--accent3);border:1px solid rgba(92,252,180,.3)}
-#content{flex:1;overflow-y:auto;padding:22px}
-/* ─── PANELS ─── */
-.panel{display:none}
-.panel.active{display:block}
-/* ─── COMPOSE ─── */
-.compose-wrap{display:grid;grid-template-columns:1fr 380px;gap:18px;height:calc(100vh - 54px - 44px);min-height:0}
-.compose-editor{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);display:flex;flex-direction:column;overflow:hidden}
-.compose-toolbar{display:flex;align-items:center;gap:4px;padding:10px 14px;border-bottom:1px solid var(--border2);flex-wrap:wrap;background:var(--surface2)}
-.tool-btn{width:28px;height:28px;border:none;background:transparent;color:var(--text2);border-radius:6px;cursor:pointer;font-size:.85rem;display:grid;place-items:center;transition:.15s;font-family:inherit}
+#content{flex:1;overflow-y:auto;padding:18px}
+
+/* ── PANELS ── */
+.panel{display:none}.panel.active{display:block}
+
+/* ── COMPOSE ── */
+.compose-wrap{display:grid;grid-template-columns:1fr 360px;gap:16px;height:calc(100vh - 54px - 36px);min-height:0}
+.compose-editor{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.compose-toolbar{display:flex;align-items:center;gap:3px;padding:8px 12px;border-bottom:1px solid var(--border2);flex-wrap:wrap;background:var(--surface2)}
+.tool-btn{width:28px;height:28px;border:none;background:transparent;color:var(--text2);border-radius:6px;cursor:pointer;font-size:.8rem;display:grid;place-items:center;transition:.15s;font-family:inherit}
 .tool-btn:hover{background:var(--surface3);color:var(--text)}
 .tool-btn.active{background:var(--accent);color:#fff}
-.tool-sep{width:1px;height:20px;background:var(--border2);margin:0 4px}
-.compose-fields{padding:14px;border-bottom:1px solid var(--border2);display:flex;flex-direction:column;gap:8px}
+.tool-sep{width:1px;height:18px;background:var(--border2);margin:0 3px;flex-shrink:0}
+.compose-fields{padding:12px;border-bottom:1px solid var(--border2);display:flex;flex-direction:column;gap:7px}
 .field-row{display:flex;align-items:flex-start;gap:8px}
-.field-row label{font-size:.72rem;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;width:60px;padding-top:10px;flex-shrink:0}
-.field-row input,.field-row textarea,.field-row select{flex:1;background:var(--surface3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 11px;font-family:'Syne',sans-serif;font-size:.82rem;outline:none;transition:.2s}
-.field-row input:focus,.field-row textarea:focus,.field-row select:focus{border-color:var(--accent);background:var(--surface2)}
-.tag-input-wrap{flex:1;background:var(--surface3);border:1px solid var(--border2);border-radius:8px;padding:5px 8px;display:flex;flex-wrap:wrap;gap:5px;min-height:38px;cursor:text}
+.field-row label{font-size:.68rem;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;width:52px;padding-top:10px;flex-shrink:0}
+.field-row input,.field-row select{flex:1;background:var(--surface3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 10px;font-family:'Syne',sans-serif;font-size:.8rem;outline:none;transition:.2s}
+.field-row input:focus,.field-row select:focus{border-color:var(--accent);background:var(--surface2)}
+.tag-input-wrap{flex:1;background:var(--surface3);border:1px solid var(--border2);border-radius:8px;padding:4px 7px;display:flex;flex-wrap:wrap;gap:4px;min-height:36px;cursor:text}
 .tag-input-wrap:focus-within{border-color:var(--accent);background:var(--surface2)}
-.tag-chip{background:rgba(124,92,252,.25);color:var(--accent);border-radius:5px;padding:2px 8px;font-size:.72rem;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.tag-chip .rm{cursor:pointer;opacity:.6;font-size:.8rem}
+.tag-chip{background:rgba(124,92,252,.25);color:var(--accent);border-radius:5px;padding:2px 7px;font-size:.7rem;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.tag-chip .rm{cursor:pointer;opacity:.6;line-height:1}
 .tag-chip .rm:hover{opacity:1}
-.tag-input-inner{background:transparent;border:none;outline:none;color:var(--text);font-family:'Syne',sans-serif;font-size:.82rem;min-width:80px;flex:1}
-#email-body-editor{flex:1;padding:16px;outline:none;font-family:'Space Mono',monospace;font-size:.82rem;line-height:1.7;color:var(--text);overflow-y:auto;min-height:0}
+.tag-input-inner{background:transparent;border:none;outline:none;color:var(--text);font-family:'Syne',sans-serif;font-size:.8rem;min-width:80px;flex:1;padding:3px 0}
+#email-body-editor{flex:1;padding:14px;outline:none;font-family:'Space Mono',monospace;font-size:.8rem;line-height:1.75;color:var(--text);overflow-y:auto;min-height:120px}
 #email-body-editor:empty::before{content:attr(data-placeholder);color:var(--text2);pointer-events:none}
-/* ─── SIDEBAR PANEL ─── */
-.compose-sidebar{display:flex;flex-direction:column;gap:14px;overflow-y:auto;padding-right:2px}
-.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:16px}
-.card-title{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:7px}
-.card-title .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.recipient-list{display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto}
-.recipient-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--surface2);border-radius:8px;font-size:.78rem}
-.recipient-item .avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:.6rem;font-weight:700;flex-shrink:0}
-.recipient-item .email{flex:1;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.recipient-item .rm-btn{opacity:.5;cursor:pointer;font-size:.75rem;color:var(--accent2);transition:.15s}
+
+/* ── COMPOSE SIDEBAR ── */
+.compose-sidebar{display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding-right:2px}
+.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:14px}
+.card-title{font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.card-title .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.recipient-list{display:flex;flex-direction:column;gap:5px;max-height:140px;overflow-y:auto}
+.recipient-item{display:flex;align-items:center;gap:7px;padding:6px 9px;background:var(--surface2);border-radius:8px;font-size:.76rem}
+.recipient-item .avatar{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:.58rem;font-weight:700;flex-shrink:0;color:#fff}
+.recipient-item .remail{flex:1;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recipient-item .rm-btn{opacity:.5;cursor:pointer;font-size:.72rem;color:var(--accent2);transition:.15s}
 .recipient-item .rm-btn:hover{opacity:1}
-.import-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-/* attachment */
-.attach-zone{border:2px dashed var(--border);border-radius:10px;padding:18px;text-align:center;cursor:pointer;transition:.2s;font-size:.78rem;color:var(--text2)}
+.import-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.attach-zone{border:2px dashed var(--border);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:.2s;font-size:.76rem;color:var(--text2)}
 .attach-zone:hover{border-color:var(--accent);color:var(--accent)}
-.attach-list{display:flex;flex-direction:column;gap:5px;margin-top:8px}
-.attach-item{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--surface2);border-radius:7px;font-size:.75rem}
+.attach-list{display:flex;flex-direction:column;gap:4px;margin-top:7px}
+.attach-item{display:flex;align-items:center;gap:7px;padding:5px 9px;background:var(--surface2);border-radius:7px;font-size:.72rem}
 .attach-item .fname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2)}
-/* schedule */
-.schedule-opts{display:flex;flex-direction:column;gap:8px}
-.opt-row{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;cursor:pointer;border:1px solid var(--border2);background:var(--surface2);font-size:.78rem;transition:.2s}
+.schedule-opts{display:flex;flex-direction:column;gap:7px}
+.opt-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;cursor:pointer;border:1px solid var(--border2);background:var(--surface2);font-size:.76rem;transition:.2s}
 .opt-row:hover{border-color:var(--accent)}
 .opt-row.selected{border-color:var(--accent);background:rgba(124,92,252,.1)}
 .opt-row input[type=radio]{accent-color:var(--accent)}
-/* ─── DASHBOARD ─── */
-.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.kpi{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:18px;position:relative;overflow:hidden}
-.kpi::after{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;opacity:.15}
-.kpi.c1::after{background:var(--accent)}
-.kpi.c2::after{background:var(--accent2)}
-.kpi.c3::after{background:var(--accent3)}
-.kpi.c4::after{background:#fc5cdb}
-.kpi-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text2);margin-bottom:8px}
-.kpi-val{font-size:1.9rem;font-weight:800;line-height:1}
-.kpi-sub{font-size:.72rem;color:var(--text2);margin-top:5px}
-.kpi-sub .up{color:var(--accent3)}
-.kpi-sub .dn{color:var(--accent2)}
-.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:18px}
-.chart-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:18px}
-.chart-title{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--text2);margin-bottom:14px}
-canvas{width:100%!important}
-.recent-table{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);overflow:hidden}
-.table-head{display:grid;grid-template-columns:2fr 2fr 1fr 1fr 1fr;padding:10px 18px;background:var(--surface2);font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text2)}
-.table-row{display:grid;grid-template-columns:2fr 2fr 1fr 1fr 1fr;padding:11px 18px;border-top:1px solid var(--border2);font-size:.78rem;align-items:center;transition:.15s}
-.table-row:hover{background:var(--surface2)}
-.status-pill{padding:3px 10px;border-radius:20px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.send-progress{background:var(--surface2);border-radius:10px;height:7px;overflow:hidden;margin-top:8px;display:none}
+.send-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:10px;transition:width .3s}
+
+/* ── CAMPAIGNS ── */
+.campaigns-list{display:flex;flex-direction:column;gap:12px}
+.campaign-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:16px 18px;display:grid;grid-template-columns:44px 1fr auto auto;align-items:center;gap:14px;transition:.2s}
+.campaign-row:hover{border-color:var(--border)}
+.camp-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+.camp-name{font-size:.88rem;font-weight:700}
+.camp-meta{font-size:.7rem;color:var(--text2);margin-top:2px}
+.progress-bar{height:4px;background:var(--surface2);border-radius:10px;margin-top:6px;overflow:hidden}
+.progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s}
+.col-actions{display:flex;gap:6px}
+.status-pill{padding:3px 10px;border-radius:20px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
 .status-pill.sent{background:rgba(92,252,180,.12);color:var(--accent3)}
-.status-pill.open{background:rgba(124,92,252,.15);color:var(--accent)}
+.status-pill.active{background:rgba(124,92,252,.15);color:var(--accent)}
 .status-pill.fail{background:rgba(252,92,124,.12);color:var(--accent2)}
 .status-pill.sched{background:rgba(252,92,220,.12);color:#fc5cdb}
-/* ─── CONTACTS ─── */
-.contacts-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.search-input{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:9px;padding:9px 14px;color:var(--text);font-family:'Syne',sans-serif;font-size:.83rem;outline:none;transition:.2s}
+.status-pill.draft{background:rgba(255,255,255,.07);color:var(--text2)}
+
+/* ── CONTACTS ── */
+.contacts-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.search-input{flex:1;min-width:130px;background:var(--surface);border:1px solid var(--border2);border-radius:9px;padding:8px 13px;color:var(--text);font-family:'Syne',sans-serif;font-size:.8rem;outline:none;transition:.2s}
 .search-input:focus{border-color:var(--accent)}
-.contacts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.contact-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:16px;cursor:pointer;transition:.2s;position:relative}
+.contacts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:11px}
+.contact-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:14px;cursor:pointer;transition:.2s;position:relative}
 .contact-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .contact-card.selected{border-color:var(--accent);background:rgba(124,92,252,.08)}
-.contact-card .cb{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:5px;border:2px solid var(--border2);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.contact-card .cb{position:absolute;top:10px;right:10px;width:17px;height:17px;border-radius:5px;border:2px solid var(--border2);display:grid;place-items:center;transition:.2s;font-size:.65rem;color:#fff}
 .contact-card.selected .cb{background:var(--accent);border-color:var(--accent)}
-.contact-card .av{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:1rem;font-weight:800;margin-bottom:10px}
-.contact-card .cn{font-size:.88rem;font-weight:700}
-.contact-card .ce{font-size:.72rem;color:var(--text2);margin-top:2px}
-.contact-card .ctag{display:inline-block;background:var(--surface2);border-radius:5px;padding:2px 7px;font-size:.62rem;font-weight:700;color:var(--accent);margin-top:7px}
-/* ─── TEMPLATES ─── */
-.templates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.contact-card .av{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:.95rem;font-weight:800;margin-bottom:9px;color:#fff}
+.contact-card .cn{font-size:.85rem;font-weight:700}
+.contact-card .ce{font-size:.7rem;color:var(--text2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact-card .ctag{display:inline-block;background:var(--surface2);border-radius:5px;padding:2px 7px;font-size:.6rem;font-weight:700;color:var(--accent);margin-top:6px}
+
+/* ── TEMPLATES ── */
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
 .tpl-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);overflow:hidden;cursor:pointer;transition:.2s}
 .tpl-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.tpl-preview{height:130px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;overflow:hidden}
-.tpl-preview::before{content:'';position:absolute;inset:0;opacity:.15}
-.tpl-info{padding:12px 14px}
-.tpl-name{font-size:.83rem;font-weight:700}
-.tpl-desc{font-size:.7rem;color:var(--text2);margin-top:3px}
-.tpl-actions{display:flex;gap:7px;margin-top:10px}
-/* ─── CAMPAIGNS ─── */
-.campaigns-list{display:flex;flex-direction:column;gap:12px}
-.campaign-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:16px;transition:.2s}
-.campaign-row:hover{border-color:var(--border)}
-.camp-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
-.camp-name{font-size:.9rem;font-weight:700}
-.camp-meta{font-size:.72rem;color:var(--text2);margin-top:2px}
-.progress-bar{height:5px;background:var(--surface2);border-radius:10px;margin-top:6px;overflow:hidden}
-.progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-/* ─── SETTINGS ─── */
-.settings-section{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:22px;margin-bottom:16px}
-.settings-section h3{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:16px}
-.setting-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border2)}
+.tpl-preview{height:120px;display:flex;align-items:center;justify-content:center}
+.tpl-info{padding:11px 13px}
+.tpl-name{font-size:.82rem;font-weight:700}
+.tpl-desc{font-size:.68rem;color:var(--text2);margin-top:2px}
+.tpl-actions{display:flex;gap:6px;margin-top:9px}
+
+/* ── SETTINGS ── */
+.settings-section{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border2);padding:20px;margin-bottom:14px}
+.settings-section h3{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.setting-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border2)}
 .setting-row:last-child{border-bottom:none}
-.setting-row label{flex:1;font-size:.83rem;font-weight:600}
-.setting-row .hint{font-size:.7rem;color:var(--text2);margin-top:2px}
-.toggle{width:38px;height:22px;background:var(--surface3);border-radius:11px;position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
+.setting-row label{flex:1;font-size:.82rem;font-weight:600}
+.setting-row .hint{font-size:.68rem;color:var(--text2);margin-top:2px}
+.toggle{width:36px;height:20px;background:var(--surface3);border-radius:10px;position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
 .toggle.on{background:var(--accent)}
-.toggle::after{content:'';width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}
+.toggle::after{content:'';width:14px;height:14px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}
 .toggle.on::after{left:19px}
-.setting-input{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:7px 11px;color:var(--text);font-family:'Syne',sans-serif;font-size:.82rem;outline:none;transition:.2s;width:240px}
+.setting-input{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-family:'Syne',sans-serif;font-size:.8rem;outline:none;transition:.2s;width:220px}
 .setting-input:focus{border-color:var(--accent)}
-/* ─── MODAL ─── */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:none;z-index:1000;place-items:center}
+
+/* ── INBOX ── */
+.inbox-item{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:13px 16px;cursor:pointer;transition:.2s;margin-bottom:8px}
+.inbox-item:hover{border-color:var(--accent)}
+
+/* ── MODALS ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;z-index:1000;place-items:center;padding:16px}
 .modal-overlay.open{display:grid}
-.modal{background:var(--surface);border-radius:18px;border:1px solid var(--border);padding:28px;width:480px;max-width:95vw;max-height:85vh;overflow-y:auto;position:relative}
-.modal h3{font-size:1rem;font-weight:800;margin-bottom:18px}
-.modal-close{position:absolute;top:16px;right:16px;background:var(--surface2);border:none;color:var(--text2);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:.2s}
+.modal{background:var(--surface);border-radius:18px;border:1px solid var(--border);padding:24px;width:460px;max-width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal h3{font-size:.95rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--surface2);border:none;color:var(--text2);width:26px;height:26px;border-radius:7px;cursor:pointer;font-size:.85rem;display:grid;place-items:center;transition:.2s}
 .modal-close:hover{background:var(--surface3);color:var(--text)}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2);margin-bottom:6px}
-.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:9px;padding:9px 13px;color:var(--text);font-family:'Syne',sans-serif;font-size:.83rem;outline:none;transition:.2s;box-sizing:border-box}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2);margin-bottom:5px}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:9px;padding:8px 12px;color:var(--text);font-family:'Syne',sans-serif;font-size:.8rem;outline:none;transition:.2s;box-sizing:border-box}
 .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent)}
 .form-group textarea{resize:vertical;min-height:80px}
-/* ─── TOAST ─── */
-#toast-stack{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.toast{padding:11px 18px;border-radius:11px;font-size:.8rem;font-weight:700;max-width:320px;animation:slideIn .3s ease;backdrop-filter:blur(10px);border:1px solid var(--border2)}
+
+/* ── ICON BUTTONS ── */
+.icon-btn{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;display:grid;place-items:center;font-size:.82rem;transition:.2s;background:var(--surface2);color:var(--text2)}
+.icon-btn:hover{background:var(--surface3);color:var(--text)}
+.icon-btn.danger{background:rgba(252,92,124,.1);color:var(--accent2)}
+.icon-btn.danger:hover{background:rgba(252,92,124,.25)}
+.icon-btn.success{background:rgba(92,252,180,.1);color:var(--accent3)}
+.icon-btn.success:hover{background:rgba(92,252,180,.2)}
+
+/* ── VARIABLE CHIPS ── */
+.variable-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.var-chip{background:rgba(124,92,252,.15);border:1px solid rgba(124,92,252,.3);color:var(--accent);font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer;transition:.15s;font-family:'Space Mono',monospace}
+.var-chip:hover{background:rgba(124,92,252,.3)}
+
+/* ── COLOR PICKER ── */
+.color-picker-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.clr{width:22px;height:22px;border-radius:5px;cursor:pointer;border:2px solid transparent;transition:.15s;flex-shrink:0}
+.clr:hover,.clr.active{border-color:#fff}
+
+/* ── EMOJI ── */
+.emoji-picker-wrap{position:relative;display:inline-block}
+.emoji-panel{position:absolute;bottom:calc(100% + 6px);left:0;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:8px;display:none;grid-template-columns:repeat(8,1fr);gap:3px;z-index:300;max-height:180px;overflow-y:auto;min-width:248px}
+.emoji-panel.open{display:grid}
+.em-btn{cursor:pointer;font-size:1.1rem;padding:3px;border-radius:5px;transition:.15s;text-align:center}
+.em-btn:hover{background:var(--surface3)}
+
+/* ── SCHEDULED BADGE ── */
+.sched-queue{background:var(--surface2);border:1px solid var(--border2);border-radius:9px;padding:9px 12px;font-size:.73rem;display:flex;align-items:center;gap:8px;margin-top:7px}
+.sched-queue .sq-icon{color:var(--accent);font-size:.85rem}
+.sched-queue .sq-text{flex:1;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sched-queue .sq-cancel{cursor:pointer;color:var(--accent2);font-size:.75rem;flex-shrink:0}
+
+/* ── TOAST ── */
+#toast-stack{position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.toast{padding:10px 16px;border-radius:10px;font-size:.78rem;font-weight:700;max-width:300px;animation:slideIn .3s ease;backdrop-filter:blur(10px);border:1px solid var(--border2)}
 .toast.success{background:rgba(92,252,180,.15);color:var(--accent3);border-color:rgba(92,252,180,.3)}
 .toast.error{background:rgba(252,92,124,.15);color:var(--accent2);border-color:rgba(252,92,124,.3)}
 .toast.info{background:rgba(124,92,252,.15);color:var(--accent);border-color:rgba(124,92,252,.3)}
-@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
-/* ─── SCROLLBAR ─── */
-::-webkit-scrollbar{width:5px;height:5px}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── SIDEBAR OVERLAY ── */
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:10px}
-/* ─── MISC ─── */
-.flex{display:flex}.gap8{gap:8px}.gap12{gap:12px}.mt12{margin-top:12px}.mt8{margin-top:8px}
-.col-actions{display:flex;gap:6px}
-.icon-btn{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;display:grid;place-items:center;font-size:.85rem;transition:.2s;background:var(--surface2);color:var(--text2)}
-.icon-btn:hover{background:var(--surface3);color:var(--text)}
-.char-count{font-size:.65rem;color:var(--text2);text-align:right;margin-top:4px}
-.variable-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.var-chip{background:rgba(124,92,252,.15);border:1px solid rgba(124,92,252,.3);color:var(--accent);font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:6px;cursor:pointer;transition:.15s}
-.var-chip:hover{background:rgba(124,92,252,.3)}
-.send-progress{background:var(--surface2);border-radius:10px;height:8px;overflow:hidden;margin-top:10px;display:none}
-.send-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:10px;transition:width .3s}
-.color-picker-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.clr{width:24px;height:24px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:.15s}
-.clr:hover,.clr.active{border-color:#fff}
-.emoji-picker-wrap{position:relative}
-.emoji-panel{position:absolute;bottom:calc(100% + 8px);left:0;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;z-index:100;display:none;max-height:200px;overflow-y:auto;min-width:260px}
-.emoji-panel.open{display:grid}
-.em-btn{cursor:pointer;font-size:1.2rem;padding:3px;border-radius:5px;transition:.15s;text-align:center}
-.em-btn:hover{background:var(--surface3)}
+
+/* ── UTILS ── */
+.flex{display:flex}.gap8{gap:8px}.gap6{gap:6px}.mt10{margin-top:10px}.mt8{margin-top:8px}.mt6{margin-top:6px}
+
+/* ━━━━━ RESPONSIVE ━━━━━ */
+@media(max-width:900px){
+  .compose-wrap{grid-template-columns:1fr;height:auto;overflow:visible}
+  .compose-sidebar{max-height:none}
+  #content{padding:14px}
+}
+@media(max-width:680px){
+  #sidebar{position:fixed;top:0;left:0;height:100%;transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0);box-shadow:4px 0 30px rgba(0,0,0,.4)}
+  #sidebar-overlay{display:none}
+  #sidebar-overlay.open{display:block}
+  #menu-toggle{display:block}
+  #topbar{padding:0 12px;gap:8px}
+  .topbar-btns .btn-label{display:none}
+  .topbar-btns .btn{padding:7px 10px}
+  #content{padding:10px}
+  .campaign-row{grid-template-columns:38px 1fr;gap:10px}
+  .campaign-row .status-pill,.campaign-row .col-actions{grid-column:2}
+  .contacts-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .templates-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .setting-input{width:100%;max-width:100%}
+  .setting-row{flex-wrap:wrap}
+  .import-btns{grid-template-columns:1fr}
+  #toast-stack{right:8px;bottom:8px}
+  .modal{padding:18px}
+}
+@media(max-width:400px){
+  .contacts-grid{grid-template-columns:1fr 1fr}
+  .templates-grid{grid-template-columns:1fr 1fr}
+  .field-row{flex-direction:column;gap:4px}
+  .field-row label{width:auto;padding-top:0}
+}
 </style>
 </head>
 <body>
 
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
 <!-- SIDEBAR -->
 <div id="sidebar">
   <div class="logo">
-    <div class="logo-icon">📧</div>
+    <div class="logo-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
     <div class="logo-text">Pro<span>Mailer</span></div>
   </div>
   <nav>
     <div class="nav-section">
       <div class="nav-label">Main</div>
-      <div class="nav-item active" onclick="showPanel('compose')"><span class="icon">✍️</span> Compose</div>
-      <div class="nav-item" onclick="showPanel('campaigns')"><span class="icon">🚀</span> Campaigns <span class="badge" id="camp-badge">3</span></div>
-      <div class="nav-item" onclick="showPanel('templates')"><span class="icon">🎨</span> Templates</div>
+      <div class="nav-item active" onclick="showPanel('compose')"><span class="ni"><i class="fa-solid fa-pen-to-square"></i></span> Compose</div>
+      <div class="nav-item" onclick="showPanel('campaigns')"><span class="ni"><i class="fa-solid fa-rocket"></i></span> Campaigns <span class="badge" id="camp-badge">0</span></div>
+      <div class="nav-item" onclick="showPanel('templates')"><span class="ni"><i class="fa-solid fa-palette"></i></span> Templates</div>
     </div>
     <div class="nav-section">
       <div class="nav-label">Data</div>
-      <div class="nav-item" onclick="showPanel('contacts')"><span class="icon">👥</span> Contacts</div>
-      <div class="nav-item" onclick="showPanel('inbox')"><span class="icon">📥</span> Inbox <span class="badge">7</span></div>
+      <div class="nav-item" onclick="showPanel('contacts')"><span class="ni"><i class="fa-solid fa-users"></i></span> Contacts</div>
+      <div class="nav-item" onclick="showPanel('inbox')"><span class="ni"><i class="fa-solid fa-inbox"></i></span> Inbox <span class="badge">4</span></div>
     </div>
     <div class="nav-section">
-      <div class="nav-label">Settings</div>
-      <div class="nav-item" onclick="showPanel('settings')"><span class="icon">⚙️</span> Settings</div>
-      <div class="nav-item" onclick="showPanel('apikeys')"><span class="icon">🔑</span> API Keys</div>
+      <div class="nav-label">Config</div>
+      <div class="nav-item" onclick="showPanel('settings')"><span class="ni"><i class="fa-solid fa-gear"></i></span> Settings</div>
+      <div class="nav-item" onclick="showPanel('apikeys')"><span class="ni"><i class="fa-solid fa-key"></i></span> API Keys</div>
     </div>
   </nav>
   <div class="sidebar-stats">
-    <div class="stat-mini green"><div class="label">Sent Today</div><div class="val" id="sb-sent">0</div></div>
-    <div class="stat-mini purple"><div class="label">Open Rate</div><div class="val">34.2%</div></div>
+    <div class="stat-mini green"><div class="slabel">Sent Today</div><div class="val" id="sb-sent">0</div></div>
+    <div class="stat-mini purple"><div class="slabel">Scheduled</div><div class="val" id="sb-sched">0</div></div>
   </div>
 </div>
 
 <!-- MAIN -->
 <div id="main">
   <div id="topbar">
+    <button id="menu-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
     <div class="topbar-title" id="topbar-title">Compose Email</div>
-    <button class="btn btn-ghost" onclick="openModal('quick-send-modal')">⚡ Quick Send</button>
-    <button class="btn btn-ghost" onclick="showPanel('contacts')">👥 Import List</button>
-    <button class="btn btn-primary" onclick="showPanel('compose')">✍️ New Campaign</button>
+    <div class="topbar-btns flex gap8">
+      <button class="btn btn-ghost" onclick="openModal('quick-send-modal')"><i class="fa-solid fa-bolt"></i><span class="btn-label">Quick Send</span></button>
+      <button class="btn btn-primary" onclick="showPanel('compose')"><i class="fa-solid fa-pen-to-square"></i><span class="btn-label">New Email</span></button>
+    </div>
   </div>
 
   <div id="content">
 
-    <!-- ─── COMPOSE ─── -->
+    <!-- ── COMPOSE ── -->
     <div class="panel active" id="panel-compose">
       <div class="compose-wrap">
-        <!-- LEFT: Editor -->
         <div class="compose-editor">
           <div class="compose-toolbar">
-            <button class="tool-btn" title="Bold" onclick="execCmd('bold')"><b>B</b></button>
-            <button class="tool-btn" title="Italic" onclick="execCmd('italic')"><i>I</i></button>
-            <button class="tool-btn" title="Underline" onclick="execCmd('underline')"><u>U</u></button>
-            <button class="tool-btn" title="Strikethrough" onclick="execCmd('strikeThrough')"><s>S</s></button>
+            <button class="tool-btn" title="Bold" onclick="execCmd('bold')"><i class="fa-solid fa-bold"></i></button>
+            <button class="tool-btn" title="Italic" onclick="execCmd('italic')"><i class="fa-solid fa-italic"></i></button>
+            <button class="tool-btn" title="Underline" onclick="execCmd('underline')"><i class="fa-solid fa-underline"></i></button>
+            <button class="tool-btn" title="Strikethrough" onclick="execCmd('strikeThrough')"><i class="fa-solid fa-strikethrough"></i></button>
             <div class="tool-sep"></div>
-            <button class="tool-btn" title="H1" onclick="execCmd('formatBlock','h1')">H1</button>
-            <button class="tool-btn" title="H2" onclick="execCmd('formatBlock','h2')">H2</button>
-            <button class="tool-btn" title="H3" onclick="execCmd('formatBlock','h3')">H3</button>
+            <button class="tool-btn" title="H1" onclick="execCmd('formatBlock','h1')" style="font-size:.68rem;font-weight:800">H1</button>
+            <button class="tool-btn" title="H2" onclick="execCmd('formatBlock','h2')" style="font-size:.68rem;font-weight:800">H2</button>
+            <button class="tool-btn" title="H3" onclick="execCmd('formatBlock','h3')" style="font-size:.68rem;font-weight:800">H3</button>
             <div class="tool-sep"></div>
-            <button class="tool-btn" title="Ordered List" onclick="execCmd('insertOrderedList')">1.</button>
-            <button class="tool-btn" title="Unordered List" onclick="execCmd('insertUnorderedList')">•</button>
-            <button class="tool-btn" title="Quote" onclick="execCmd('formatBlock','blockquote')">"</button>
+            <button class="tool-btn" title="Ordered List" onclick="execCmd('insertOrderedList')"><i class="fa-solid fa-list-ol"></i></button>
+            <button class="tool-btn" title="Unordered List" onclick="execCmd('insertUnorderedList')"><i class="fa-solid fa-list-ul"></i></button>
+            <button class="tool-btn" title="Blockquote" onclick="execCmd('formatBlock','blockquote')"><i class="fa-solid fa-quote-left"></i></button>
             <div class="tool-sep"></div>
-            <button class="tool-btn" title="Align Left" onclick="execCmd('justifyLeft')">◧</button>
-            <button class="tool-btn" title="Align Center" onclick="execCmd('justifyCenter')">◫</button>
-            <button class="tool-btn" title="Align Right" onclick="execCmd('justifyRight')">◨</button>
+            <button class="tool-btn" title="Align Left" onclick="execCmd('justifyLeft')"><i class="fa-solid fa-align-left"></i></button>
+            <button class="tool-btn" title="Align Center" onclick="execCmd('justifyCenter')"><i class="fa-solid fa-align-center"></i></button>
+            <button class="tool-btn" title="Align Right" onclick="execCmd('justifyRight')"><i class="fa-solid fa-align-right"></i></button>
             <div class="tool-sep"></div>
-            <button class="tool-btn" title="Link" onclick="insertLink()">🔗</button>
-            <button class="tool-btn" title="Image" onclick="triggerImgUpload()">🖼</button>
-            <button class="tool-btn" title="HR" onclick="execCmd('insertHorizontalRule')">━</button>
+            <button class="tool-btn" title="Link" onclick="insertLink()"><i class="fa-solid fa-link"></i></button>
+            <button class="tool-btn" title="Insert Image" onclick="triggerImgUpload()"><i class="fa-solid fa-image"></i></button>
+            <button class="tool-btn" title="Divider" onclick="execCmd('insertHorizontalRule')"><i class="fa-solid fa-minus"></i></button>
             <div class="tool-sep"></div>
-            <!-- Color picker -->
             <div style="position:relative;display:inline-block">
-              <button class="tool-btn" title="Text Color" onclick="toggleColorPicker(this)">🎨</button>
-              <div id="color-picker" style="display:none;position:absolute;top:34px;left:0;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px;z-index:100;min-width:160px">
+              <button class="tool-btn" title="Text Color" onclick="toggleColorPicker()"><i class="fa-solid fa-palette"></i></button>
+              <div id="color-picker" style="display:none;position:absolute;top:34px;left:0;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;z-index:300;min-width:170px">
+                <div style="font-size:.6rem;color:var(--text2);margin-bottom:5px">Text Color</div>
                 <div class="color-picker-row" id="text-colors"></div>
-                <div style="font-size:.6rem;color:var(--text2);margin-top:5px">Background</div>
+                <div style="font-size:.6rem;color:var(--text2);margin-top:8px;margin-bottom:5px">Highlight</div>
                 <div class="color-picker-row" id="bg-colors"></div>
               </div>
             </div>
-            <!-- Emoji -->
             <div class="emoji-picker-wrap">
-              <button class="tool-btn" title="Emoji" onclick="toggleEmoji()">😊</button>
+              <button class="tool-btn" title="Emoji" onclick="toggleEmoji()"><i class="fa-regular fa-face-smile"></i></button>
               <div class="emoji-panel" id="emoji-panel"></div>
             </div>
             <div class="tool-sep"></div>
-            <button class="tool-btn" title="Undo" onclick="execCmd('undo')">↩</button>
-            <button class="tool-btn" title="Redo" onclick="execCmd('redo')">↪</button>
-            <button class="tool-btn" title="Clear Formatting" onclick="execCmd('removeFormat')">✕</button>
+            <button class="tool-btn" title="Undo" onclick="execCmd('undo')"><i class="fa-solid fa-rotate-left"></i></button>
+            <button class="tool-btn" title="Redo" onclick="execCmd('redo')"><i class="fa-solid fa-rotate-right"></i></button>
+            <button class="tool-btn" title="Clear Format" onclick="execCmd('removeFormat')"><i class="fa-solid fa-text-slash"></i></button>
             <div class="tool-sep"></div>
-            <button class="tool-btn" title="View HTML" onclick="toggleHtmlMode()" id="html-mode-btn">⟨/⟩</button>
-            <button class="tool-btn" title="Preview" onclick="previewEmail()">👁</button>
+            <button class="tool-btn" title="HTML Source" onclick="toggleHtmlMode()" id="html-mode-btn"><i class="fa-solid fa-code"></i></button>
+            <button class="tool-btn" title="Preview" onclick="previewEmail()"><i class="fa-solid fa-eye"></i></button>
           </div>
           <div class="compose-fields">
             <div class="field-row">
-              <label>FROM</label>
-              <input type="text" id="from-name" placeholder="Your Name or Brand" value="ProMailer">
-              <input type="email" id="from-email" placeholder="you@domain.com" value="" style="width:200px">
+              <label>From</label>
+              <input type="text" id="from-name" placeholder="Sender Name" style="max-width:150px">
+              <input type="email" id="from-email" placeholder="sender@email.com">
             </div>
             <div class="field-row">
-              <label>TO</label>
+              <label>To</label>
               <div class="tag-input-wrap" id="to-tags" onclick="document.getElementById('to-input').focus()">
-                <input class="tag-input-inner" id="to-input" placeholder="Add emails, press Enter or comma…" onkeydown="tagInputKey(event,'to-tags')">
+                <input class="tag-input-inner" id="to-input" placeholder="Add emails, press Enter…" onkeydown="tagInputKey(event,'to-tags')">
               </div>
             </div>
             <div class="field-row">
@@ -338,39 +382,39 @@ canvas{width:100%!important}
               </div>
             </div>
             <div class="field-row">
-              <label>SUBJECT</label>
-              <input type="text" id="compose-subject" placeholder="Your subject line…" oninput="updateSubjectPreview()" maxlength="200">
+              <label>Subject</label>
+              <input type="text" id="compose-subject" placeholder="Your subject line…" maxlength="200">
             </div>
             <div class="field-row">
-              <label>PRE‑HDR</label>
-              <input type="text" id="compose-preheader" placeholder="Preview text shown in inbox…" maxlength="150">
+              <label>Preview</label>
+              <input type="text" id="compose-preheader" placeholder="Inbox preview text…" maxlength="150">
             </div>
           </div>
-          <div id="email-body-editor" contenteditable="true" data-placeholder="Start writing your email here… You can use the toolbar above for rich formatting."></div>
-          <textarea id="html-source-editor" style="display:none;flex:1;background:#0a0a0f;color:#7c5cfc;font-family:Space Mono,monospace;font-size:.78rem;padding:16px;border:none;outline:none;resize:none"></textarea>
+          <div id="email-body-editor" contenteditable="true" data-placeholder="Start writing your email here…"></div>
+          <textarea id="html-source-editor" style="display:none;flex:1;background:#0a0a0f;color:#7c5cfc;font-family:Space Mono,monospace;font-size:.76rem;padding:14px;border:none;outline:none;resize:none;min-height:200px"></textarea>
           <input type="file" id="img-upload" style="display:none" accept="image/*" onchange="insertUploadedImage(event)">
           <input type="file" id="attach-upload" style="display:none" multiple onchange="handleAttachments(event)">
         </div>
-        <!-- RIGHT: Sidebar -->
+
+        <!-- Right sidebar -->
         <div class="compose-sidebar">
-          <!-- Recipients -->
           <div class="card">
             <div class="card-title"><div class="dot"></div> Recipients</div>
             <div class="recipient-list" id="recipient-list-display"></div>
             <div class="import-btns mt8">
-              <button class="btn btn-ghost" onclick="openModal('add-contact-modal')">+ Add</button>
-              <button class="btn btn-ghost" onclick="importContactsToCompose()">📋 From Contacts</button>
+              <button class="btn btn-ghost" onclick="openModal('add-contact-modal')"><i class="fa-solid fa-plus"></i> Add</button>
+              <button class="btn btn-ghost" onclick="importContactsToCompose()"><i class="fa-solid fa-users"></i> From List</button>
             </div>
-            <div class="mt8" id="bulk-file-row">
-              <button class="btn btn-ghost" style="width:100%" onclick="document.getElementById('csv-upload').click()">📁 Import CSV</button>
+            <div class="mt6">
+              <button class="btn btn-ghost" style="width:100%" onclick="document.getElementById('csv-upload').click()"><i class="fa-solid fa-file-csv"></i> Import CSV</button>
               <input type="file" id="csv-upload" style="display:none" accept=".csv,.txt" onchange="importCSV(event)">
             </div>
-            <div id="rec-count" style="font-size:.7rem;color:var(--text2);margin-top:8px;text-align:center"></div>
+            <div id="rec-count" style="font-size:.68rem;color:var(--text2);margin-top:7px;text-align:center"></div>
           </div>
-          <!-- Variables -->
+
           <div class="card">
             <div class="card-title"><div class="dot" style="background:var(--accent3)"></div> Personalization</div>
-            <div style="font-size:.73rem;color:var(--text2);margin-bottom:8px">Click a variable to insert:</div>
+            <div style="font-size:.7rem;color:var(--text2);margin-bottom:6px">Click to insert:</div>
             <div class="variable-chips">
               <span class="var-chip" onclick="insertVar('{{first_name}}')">{{first_name}}</span>
               <span class="var-chip" onclick="insertVar('{{last_name}}')">{{last_name}}</span>
@@ -378,102 +422,109 @@ canvas{width:100%!important}
               <span class="var-chip" onclick="insertVar('{{company}}')">{{company}}</span>
               <span class="var-chip" onclick="insertVar('{{city}}')">{{city}}</span>
               <span class="var-chip" onclick="insertVar('{{date}}')">{{date}}</span>
-              <span class="var-chip" onclick="insertVar('{{unsubscribe_link}}')">{{unsubscribe_link}}</span>
             </div>
           </div>
-          <!-- Attachments -->
+
           <div class="card">
             <div class="card-title"><div class="dot" style="background:var(--accent2)"></div> Attachments</div>
             <div class="attach-zone" onclick="document.getElementById('attach-upload').click()" ondragover="event.preventDefault()" ondrop="handleAttachDrop(event)">
-              📎 Click or drag files here
+              <i class="fa-solid fa-paperclip"></i> Click or drag files here
             </div>
             <div class="attach-list" id="attach-list"></div>
           </div>
-          <!-- Schedule -->
+
           <div class="card">
             <div class="card-title"><div class="dot" style="background:#fc5cdb"></div> Send Options</div>
             <div class="schedule-opts">
               <label class="opt-row selected" id="opt-now">
-                <input type="radio" name="send-opt" value="now" checked onchange="setSendOpt(this)"> 📨 Send Now
+                <input type="radio" name="send-opt" value="now" checked onchange="setSendOpt(this)">
+                <i class="fa-solid fa-paper-plane" style="color:var(--accent)"></i> Send Now
               </label>
               <label class="opt-row" id="opt-schedule">
-                <input type="radio" name="send-opt" value="schedule" onchange="setSendOpt(this)"> 🕐 Schedule
+                <input type="radio" name="send-opt" value="schedule" onchange="setSendOpt(this)">
+                <i class="fa-solid fa-clock" style="color:#fc5cdb"></i> Schedule
               </label>
               <label class="opt-row" id="opt-draft">
-                <input type="radio" name="send-opt" value="draft" onchange="setSendOpt(this)"> 📄 Save Draft
+                <input type="radio" name="send-opt" value="draft" onchange="setSendOpt(this)">
+                <i class="fa-solid fa-floppy-disk" style="color:var(--text2)"></i> Save Draft
               </label>
             </div>
-            <div id="schedule-datetime" style="display:none;margin-top:10px">
-              <input type="datetime-local" style="width:100%;background:var(--surface3);border:1px solid var(--border2);border-radius:8px;padding:8px;color:var(--text);font-family:Syne,sans-serif;font-size:.8rem;outline:none">
+            <div id="schedule-datetime" style="display:none;margin-top:8px">
+              <input type="datetime-local" id="schedule-dt" style="width:100%;background:var(--surface3);border:1px solid var(--border2);border-radius:8px;padding:8px;color:var(--text);font-family:Syne,sans-serif;font-size:.78rem;outline:none">
             </div>
+            <div id="scheduled-queue"></div>
           </div>
-          <!-- Tracking -->
+
           <div class="card">
             <div class="card-title"><div class="dot" style="background:var(--accent3)"></div> Tracking</div>
-            <div style="display:flex;flex-direction:column;gap:8px">
-              <div class="setting-row" style="padding:6px 0;border-bottom:1px solid var(--border2)">
-                <label style="font-size:.78rem">Track Opens</label>
-                <div class="toggle on" id="trk-opens" onclick="toggleSetting(this)"></div>
-              </div>
-              <div class="setting-row" style="padding:6px 0;border-bottom:none">
-                <label style="font-size:.78rem">Track Clicks</label>
-                <div class="toggle on" id="trk-clicks" onclick="toggleSetting(this)"></div>
-              </div>
+            <div class="setting-row" style="padding:5px 0;border-bottom:1px solid var(--border2)">
+              <label style="font-size:.76rem">Track Opens</label>
+              <div class="toggle on" onclick="toggleSetting(this)"></div>
+            </div>
+            <div class="setting-row" style="padding:5px 0;border-bottom:none">
+              <label style="font-size:.76rem">Track Clicks</label>
+              <div class="toggle on" onclick="toggleSetting(this)"></div>
             </div>
           </div>
-          <!-- Send -->
-          <button class="btn btn-primary" style="width:100%;padding:14px;font-size:.9rem" onclick="sendComposedEmail()">🚀 Send Email</button>
+
+          <button class="btn btn-primary" style="width:100%;padding:13px;font-size:.88rem;justify-content:center" onclick="sendComposedEmail()">
+            <i class="fa-solid fa-rocket"></i> Send Email
+          </button>
           <div class="send-progress" id="send-progress"><div class="send-progress-fill" id="send-progress-fill" style="width:0%"></div></div>
-          <div id="compose-status" style="text-align:center;font-size:.78rem;color:var(--text2);margin-top:6px"></div>
+          <div id="compose-status" style="text-align:center;font-size:.76rem;color:var(--text2);margin-top:5px"></div>
         </div>
       </div>
     </div>
 
-    <!-- ─── CAMPAIGNS ─── -->
+    <!-- ── CAMPAIGNS ── -->
     <div class="panel" id="panel-campaigns">
-      <div class="flex gap8" style="margin-bottom:16px;align-items:center">
-        <div class="topbar-title" style="flex:1">Active Campaigns</div>
-        <button class="btn btn-primary" onclick="openModal('new-campaign-modal')">+ New Campaign</button>
+      <div class="flex gap8" style="margin-bottom:14px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;font-weight:800;font-size:.95rem">Campaigns</div>
+        <button class="btn btn-primary" onclick="openNewCampaignModal()"><i class="fa-solid fa-plus"></i> New Campaign</button>
+      </div>
+      <div id="campaigns-empty" style="display:none;text-align:center;padding:50px 20px;color:var(--text2)">
+        <i class="fa-solid fa-rocket" style="font-size:2.5rem;margin-bottom:14px;display:block;opacity:.3"></i>
+        No campaigns yet. Create one to get started!
       </div>
       <div class="campaigns-list" id="campaigns-list"></div>
     </div>
 
-    <!-- ─── TEMPLATES ─── -->
+    <!-- ── TEMPLATES ── -->
     <div class="panel" id="panel-templates">
-      <div class="flex gap8" style="margin-bottom:16px;align-items:center">
-        <div class="topbar-title" style="flex:1">Email Templates</div>
-        <button class="btn btn-primary" onclick="openModal('new-template-modal')">+ Create Template</button>
+      <div class="flex gap8" style="margin-bottom:14px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;font-weight:800;font-size:.95rem">Templates</div>
+        <button class="btn btn-primary" onclick="openModal('new-template-modal')"><i class="fa-solid fa-plus"></i> New Template</button>
       </div>
       <div class="templates-grid" id="templates-grid"></div>
     </div>
 
-    <!-- ─── CONTACTS ─── -->
+    <!-- ── CONTACTS ── -->
     <div class="panel" id="panel-contacts">
       <div class="contacts-toolbar">
-        <input class="search-input" id="contact-search" placeholder="🔍 Search contacts…" oninput="filterContacts()">
-        <button class="btn btn-ghost" onclick="openModal('add-contact-modal')">+ Add Contact</button>
-        <button class="btn btn-ghost" onclick="document.getElementById('csv-upload-contacts').click()">📁 Import CSV</button>
+        <input class="search-input" id="contact-search" placeholder="Search contacts…" oninput="filterContacts()">
+        <button class="btn btn-ghost" onclick="openModal('add-contact-modal')" title="Add Contact"><i class="fa-solid fa-plus"></i></button>
+        <button class="btn btn-ghost" onclick="document.getElementById('csv-upload-contacts').click()" title="Import CSV"><i class="fa-solid fa-file-csv"></i></button>
         <input type="file" id="csv-upload-contacts" style="display:none" accept=".csv,.txt" onchange="importCSVContacts(event)">
-        <button class="btn btn-success" onclick="addSelectedToCompose()">✉️ Email Selected</button>
-        <button class="btn btn-danger" onclick="deleteSelectedContacts()">🗑 Delete</button>
+        <button class="btn btn-success" onclick="addSelectedToCompose()"><i class="fa-solid fa-envelope"></i> Email Selected</button>
+        <button class="btn btn-danger" onclick="deleteSelectedContacts()"><i class="fa-solid fa-trash"></i></button>
       </div>
-      <div id="contacts-count" style="font-size:.73rem;color:var(--text2);margin-bottom:12px"></div>
+      <div id="contacts-count" style="font-size:.7rem;color:var(--text2);margin-bottom:10px"></div>
       <div class="contacts-grid" id="contacts-grid"></div>
     </div>
 
-    <!-- ─── INBOX ─── -->
+    <!-- ── INBOX ── -->
     <div class="panel" id="panel-inbox">
-      <div class="chart-title" style="margin-bottom:14px">📥 Inbox / Replies</div>
-      <div id="inbox-list" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div style="margin-bottom:14px;font-weight:800;font-size:.95rem"><i class="fa-solid fa-inbox"></i> Inbox / Replies</div>
+      <div id="inbox-list"></div>
     </div>
 
-    <!-- ─── SETTINGS ─── -->
+    <!-- ── SETTINGS ── -->
     <div class="panel" id="panel-settings">
       <div class="settings-section">
-        <h3>🔗 Google Apps Script</h3>
+        <h3><i class="fa-solid fa-link"></i> Google Apps Script</h3>
         <div class="setting-row">
-          <div><label>Web App URL</label><div class="hint">Your deployed Google Apps Script endpoint</div></div>
-          <input class="setting-input" id="setting-gas-url" placeholder="https://script.google.com/macros/s/…/exec" value="">
+          <div><label>Web App URL</label><div class="hint">Your deployed GAS endpoint</div></div>
+          <input class="setting-input" id="setting-gas-url" placeholder="https://script.google.com/…/exec">
         </div>
         <div class="setting-row">
           <div><label>Sender Name</label></div>
@@ -481,86 +532,71 @@ canvas{width:100%!important}
         </div>
         <div class="setting-row">
           <div><label>Sender Email</label></div>
-          <input class="setting-input" id="setting-sender-email" placeholder="you@domain.com" value="">
+          <input class="setting-input" id="setting-sender-email" placeholder="you@domain.com">
         </div>
-        <button class="btn btn-primary mt12" onclick="saveSettings()">Save Settings</button>
+        <div class="setting-row">
+          <div><label>Delay between emails (s)</label></div>
+          <input class="setting-input" id="setting-delay" type="number" min="0" max="30" value="1" style="width:70px">
+        </div>
+        <button class="btn btn-primary mt10" onclick="saveSettings()"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
       </div>
       <div class="settings-section">
-        <h3>📧 Email Defaults</h3>
-        <div class="setting-row">
-          <div><label>Default Signature</label></div>
-          <div class="toggle on" onclick="toggleSetting(this)"></div>
-        </div>
+        <h3><i class="fa-solid fa-bell"></i> Preferences</h3>
         <div class="setting-row">
           <div><label>Auto-unsubscribe Footer</label></div>
           <div class="toggle on" onclick="toggleSetting(this)"></div>
         </div>
         <div class="setting-row">
-          <div><label>Dark Mode Preview</label></div>
-          <div class="toggle" onclick="toggleSetting(this)"></div>
-        </div>
-        <div class="setting-row">
-          <div><label>Send Delay (seconds between emails)</label></div>
-          <input class="setting-input" id="setting-delay" type="number" min="0" max="30" value="1" style="width:80px">
-        </div>
-      </div>
-      <div class="settings-section">
-        <h3>🔔 Notifications</h3>
-        <div class="setting-row">
           <div><label>Send Confirmation Toast</label></div>
           <div class="toggle on" onclick="toggleSetting(this)"></div>
-        </div>
-        <div class="setting-row">
-          <div><label>Daily Summary Email</label></div>
-          <div class="toggle" onclick="toggleSetting(this)"></div>
         </div>
       </div>
     </div>
 
-    <!-- ─── API KEYS ─── -->
+    <!-- ── API KEYS ── -->
     <div class="panel" id="panel-apikeys">
       <div class="settings-section">
-        <h3>🔑 API Keys & Integrations</h3>
+        <h3><i class="fa-solid fa-key"></i> API Keys & Integrations</h3>
         <div class="setting-row">
           <div><label>Google Apps Script URL</label><div class="hint">Primary sending endpoint</div></div>
-          <input class="setting-input" id="gas-url-apikeys" placeholder="Paste your Web App URL…" value="">
+          <input class="setting-input" id="gas-url-apikeys" placeholder="Paste your Web App URL…">
         </div>
         <div class="setting-row">
           <div><label>Spreadsheet ID</label><div class="hint">For logging & contacts</div></div>
           <input class="setting-input" placeholder="1BxiM…">
         </div>
-        <button class="btn btn-primary mt12" onclick="saveGasUrl()">Save & Test</button>
+        <button class="btn btn-primary mt10" onclick="saveGasUrl()"><i class="fa-solid fa-floppy-disk"></i> Save & Test</button>
       </div>
     </div>
 
-  </div><!-- /content -->
-</div><!-- /main -->
+  </div>
+</div>
 
-<!-- MODALS -->
+<!-- ━━━ MODALS ━━━ -->
 <div class="modal-overlay" id="quick-send-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('quick-send-modal')">✕</button>
-    <h3>⚡ Quick Send</h3>
+    <button class="modal-close" onclick="closeModal('quick-send-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3><i class="fa-solid fa-bolt"></i> Quick Send</h3>
     <div class="form-group"><label>To</label><input type="email" id="qs-to" placeholder="recipient@email.com"></div>
     <div class="form-group"><label>Subject</label><input id="qs-subject" placeholder="Subject…"></div>
     <div class="form-group"><label>Message</label><textarea id="qs-message" placeholder="Your message…"></textarea></div>
-    <button class="btn btn-primary" style="width:100%" onclick="quickSend()">Send Now →</button>
-    <div id="qs-status" style="text-align:center;margin-top:10px;font-size:.78rem"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="quickSend()"><i class="fa-solid fa-paper-plane"></i> Send Now</button>
+    <div id="qs-status" style="text-align:center;margin-top:8px;font-size:.76rem"></div>
   </div>
 </div>
 
 <div class="modal-overlay" id="add-contact-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('add-contact-modal')">✕</button>
-    <h3>👤 Add Contact</h3>
+    <button class="modal-close" onclick="closeModal('add-contact-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3><i class="fa-solid fa-user-plus"></i> Add Contact</h3>
     <div class="form-group"><label>First Name</label><input id="nc-first" placeholder="John"></div>
     <div class="form-group"><label>Last Name</label><input id="nc-last" placeholder="Doe"></div>
     <div class="form-group"><label>Email *</label><input type="email" id="nc-email" placeholder="john@example.com"></div>
     <div class="form-group"><label>Company</label><input id="nc-company" placeholder="ACME Corp"></div>
-    <div class="form-group"><label>City</label><input id="nc-city" placeholder="New York"></div>
-    <div class="form-group"><label>Tag / Group</label><input id="nc-tag" placeholder="VIP, Leads, Newsletter…"></div>
+    <div class="form-group"><label>City</label><input id="nc-city" placeholder="Dhaka"></div>
+    <div class="form-group"><label>Group / Tag</label><input id="nc-tag" placeholder="VIP, Leads, Newsletter…"></div>
     <div class="flex gap8">
-      <button class="btn btn-primary" style="flex:1" onclick="addContact()">Add Contact</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="addContact()"><i class="fa-solid fa-check"></i> Add Contact</button>
       <button class="btn btn-ghost" onclick="closeModal('add-contact-modal')">Cancel</button>
     </div>
   </div>
@@ -568,458 +604,437 @@ canvas{width:100%!important}
 
 <div class="modal-overlay" id="new-campaign-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('new-campaign-modal')">✕</button>
-    <h3>🚀 New Campaign</h3>
-    <div class="form-group"><label>Campaign Name</label><input id="nc-name" placeholder="Summer Sale 2025"></div>
-    <div class="form-group"><label>Target Group</label><select id="nc-group"><option>All Contacts</option><option>VIP</option><option>Leads</option><option>Newsletter</option></select></div>
-    <div class="form-group"><label>Template</label><select id="nc-template"><option>Blank</option><option>Promo</option><option>Newsletter</option><option>Welcome</option></select></div>
-    <div class="form-group"><label>Schedule</label><input type="datetime-local" id="nc-date"></div>
-    <button class="btn btn-primary" style="width:100%" onclick="createCampaign()">Create Campaign →</button>
+    <button class="modal-close" onclick="closeModal('new-campaign-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3><i class="fa-solid fa-rocket"></i> New Campaign</h3>
+    <div class="form-group"><label>Campaign Name *</label><input id="nc-name" placeholder="Summer Sale 2025"></div>
+    <div class="form-group"><label>Subject *</label><input id="nc-subject" placeholder="Email subject line…"></div>
+    <div class="form-group"><label>Target Group</label>
+      <select id="nc-group"><option value="all">All Contacts</option></select>
+    </div>
+    <div class="form-group"><label>Load from Template</label>
+      <select id="nc-template" onchange="loadTemplateBody()"><option value="">None</option></select>
+    </div>
+    <div class="form-group"><label>Message Body *</label>
+      <textarea id="nc-body" placeholder="<h2>Hello {{first_name}}!</h2><p>Your message here…</p>" style="height:110px"></textarea>
+    </div>
+    <div class="form-group"><label>Schedule Date & Time <span style="color:var(--text2);font-weight:400">(leave blank to send immediately)</span></label>
+      <input type="datetime-local" id="nc-date">
+    </div>
+    <div id="nc-recipient-preview" style="font-size:.72rem;color:var(--text2);margin-bottom:12px"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="createCampaign()"><i class="fa-solid fa-rocket"></i> Create Campaign</button>
+    <div id="nc-status" style="text-align:center;font-size:.76rem;color:var(--text2);margin-top:6px"></div>
   </div>
 </div>
 
 <div class="modal-overlay" id="new-template-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('new-template-modal')">✕</button>
-    <h3>🎨 Create Template</h3>
-    <div class="form-group"><label>Name</label><input id="nt-name" placeholder="Promo Template"></div>
-    <div class="form-group"><label>Category</label><select id="nt-cat"><option>Promo</option><option>Newsletter</option><option>Welcome</option><option>Transactional</option><option>Announcement</option></select></div>
-    <div class="form-group"><label>HTML Body</label><textarea id="nt-body" style="height:140px" placeholder="<h1>Hello {{first_name}}!</h1>…"></textarea></div>
-    <button class="btn btn-primary" style="width:100%" onclick="createTemplate()">Save Template</button>
+    <button class="modal-close" onclick="closeModal('new-template-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3><i class="fa-solid fa-palette"></i> Create Template</h3>
+    <div class="form-group"><label>Name *</label><input id="nt-name" placeholder="My Template"></div>
+    <div class="form-group"><label>Category</label>
+      <select id="nt-cat"><option>Promo</option><option>Newsletter</option><option>Welcome</option><option>Transactional</option><option>Announcement</option></select>
+    </div>
+    <div class="form-group"><label>HTML Body</label>
+      <textarea id="nt-body" style="height:130px" placeholder="<h2>Hello {{first_name}}!</h2><p>Your content here…</p>"></textarea>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="createTemplate()"><i class="fa-solid fa-floppy-disk"></i> Save Template</button>
   </div>
 </div>
 
 <div class="modal-overlay" id="preview-modal">
-  <div class="modal" style="width:620px;max-width:96vw">
-    <button class="modal-close" onclick="closeModal('preview-modal')">✕</button>
-    <h3>👁 Email Preview</h3>
-    <div style="display:flex;gap:8px;margin-bottom:12px">
-      <button class="btn btn-ghost" onclick="setPreviewMode('desktop')">🖥 Desktop</button>
-      <button class="btn btn-ghost" onclick="setPreviewMode('mobile')">📱 Mobile</button>
+  <div class="modal" style="width:620px">
+    <button class="modal-close" onclick="closeModal('preview-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3><i class="fa-solid fa-eye"></i> Email Preview</h3>
+    <div class="flex gap8 mt8" style="margin-bottom:12px">
+      <button class="btn btn-ghost" onclick="setPreviewMode('desktop')"><i class="fa-solid fa-desktop"></i> Desktop</button>
+      <button class="btn btn-ghost" onclick="setPreviewMode('mobile')"><i class="fa-solid fa-mobile-screen"></i> Mobile</button>
     </div>
-    <div id="preview-frame-wrap" style="background:#fff;border-radius:10px;overflow:hidden;transition:.3s;max-height:65vh;overflow-y:auto">
+    <div id="preview-frame-wrap" style="background:#fff;border-radius:10px;overflow:hidden;transition:.3s;max-height:60vh;overflow-y:auto">
       <div id="preview-frame" style="padding:20px;font-family:Arial,sans-serif;color:#222;line-height:1.6"></div>
     </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="campaign-detail-modal">
+  <div class="modal" style="width:540px">
+    <button class="modal-close" onclick="closeModal('campaign-detail-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="cdm-title"><i class="fa-solid fa-rocket"></i> Campaign Details</h3>
+    <div id="cdm-body" style="margin-bottom:14px"></div>
+    <div class="flex gap8">
+      <button class="btn btn-primary" id="cdm-launch-btn" style="flex:1;justify-content:center" onclick="launchCurrentCampaign()"><i class="fa-solid fa-rocket"></i> Launch Now</button>
+      <button class="btn btn-ghost" onclick="closeModal('campaign-detail-modal')">Close</button>
+    </div>
+    <div id="cdm-status" style="text-align:center;font-size:.76rem;color:var(--text2);margin-top:8px"></div>
+    <div class="send-progress" id="cdm-progress" style="margin-top:8px"><div class="send-progress-fill" id="cdm-progress-fill" style="width:0%"></div></div>
   </div>
 </div>
 
 <div id="toast-stack"></div>
 
 <script>
-// ─── CONFIG ───────────────────────────────────────────────────────────────
-let GAS_URL = '';
-let contacts = [];
-let campaigns = [];
-let templates = [];
-let sentLog = [];
-let toRecipients = [];
-let ccRecipients = [];
-let bccRecipients = [];
-let attachments = [];
-let sentCount = 0;
-let savedSelection = null;
+// ━━━━━ STATE ━━━━━
+let GAS_URL='';
+let contacts=[],campaigns=[],templates=[];
+let sentCount=0,scheduledCount=0;
+let toRecipients=[],ccRecipients=[],bccRecipients=[];
+let attachments=[];
+let scheduledTimers={};
+let currentCampaignId=null;
 
-const COLORS = ['#7c5cfc','#fc5c7c','#5cfcb4','#fc5cdb','#5cb4fc','#fcb45c'];
-const TEXT_COLORS = ['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#ff922b','#cc5de8','#ffffff','#000000'];
-const BG_COLORS = ['rgba(255,107,107,.3)','rgba(255,217,61,.3)','rgba(107,203,119,.3)','rgba(77,150,255,.3)','rgba(255,146,43,.3)','rgba(204,93,232,.3)'];
+const COLORS=['#7c5cfc','#fc5c7c','#5cfcb4','#fc5cdb','#5cb4fc','#fcb45c'];
+const CAMP_ICONS=['fa-envelope','fa-rocket','fa-bullhorn','fa-gift','fa-star','fa-bolt','fa-tag','fa-heart'];
+const TEXT_COLORS=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#ff922b','#cc5de8','#ffffff','#111111'];
+const BG_COLORS=['rgba(255,107,107,.4)','rgba(255,217,61,.4)','rgba(107,203,119,.4)','rgba(77,150,255,.4)','rgba(255,146,43,.4)','rgba(204,93,232,.4)'];
 
-// ─── PANEL NAVIGATION ──────────────────────────────────────────────────────
-function showPanel(id) {
+// ━━━━━ MOBILE SIDEBAR ━━━━━
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+// ━━━━━ PANELS ━━━━━
+function showPanel(id){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('panel-'+id).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>{
-    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'"))n.classList.add('active');
-  });
+  document.querySelectorAll('.nav-item').forEach(n=>{if(n.onclick&&n.getAttribute('onclick')?.includes("'"+id+"'"))n.classList.add('active');});
   const titles={compose:'Compose Email',campaigns:'Campaigns',templates:'Templates',contacts:'Contacts',inbox:'Inbox',settings:'Settings',apikeys:'API Keys'};
   document.getElementById('topbar-title').textContent=titles[id]||id;
   if(id==='inbox')renderInbox();
+  closeSidebar();
 }
 
-// ─── TOASTS ───────────────────────────────────────────────────────────────
+// ━━━━━ TOAST ━━━━━
 function toast(msg,type='info',dur=3500){
-  const t=document.createElement('div');
-  t.className=`toast ${type}`;t.textContent=msg;
+  const t=document.createElement('div');t.className=`toast ${type}`;t.textContent=msg;
   document.getElementById('toast-stack').appendChild(t);
   setTimeout(()=>t.remove(),dur);
 }
 
-// ─── MODALS ───────────────────────────────────────────────────────────────
-function openModal(id){document.getElementById(id).classList.add('open')}
-function closeModal(id){document.getElementById(id).classList.remove('open')}
-document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')}));
+// ━━━━━ MODALS ━━━━━
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
 
-// ─── SETTINGS ─────────────────────────────────────────────────────────────
+// ━━━━━ SETTINGS ━━━━━
 function saveSettings(){
-  GAS_URL=document.getElementById('setting-gas-url').value;
-  localStorage.setItem('promailer_gas_url',GAS_URL);
-  localStorage.setItem('promailer_sender_name',document.getElementById('setting-sender-name').value);
-  localStorage.setItem('promailer_sender_email',document.getElementById('setting-sender-email').value);
+  GAS_URL=document.getElementById('setting-gas-url').value.trim();
+  localStorage.setItem('pm_gas',GAS_URL);
+  localStorage.setItem('pm_sname',document.getElementById('setting-sender-name').value);
+  localStorage.setItem('pm_semail',document.getElementById('setting-sender-email').value);
+  localStorage.setItem('pm_delay',document.getElementById('setting-delay').value);
+  if(document.getElementById('gas-url-apikeys'))document.getElementById('gas-url-apikeys').value=GAS_URL;
   toast('Settings saved!','success');
 }
 function saveGasUrl(){
-  GAS_URL=document.getElementById('gas-url-apikeys').value;
+  GAS_URL=document.getElementById('gas-url-apikeys').value.trim();
   document.getElementById('setting-gas-url').value=GAS_URL;
-  localStorage.setItem('promailer_gas_url',GAS_URL);
-  toast('URL saved & ready!','success');
+  localStorage.setItem('pm_gas',GAS_URL);
+  toast('URL saved!','success');
 }
+function toggleSetting(el){el.classList.toggle('on');}
 function loadSettings(){
-  GAS_URL=localStorage.getItem('promailer_gas_url')||'';
-  if(GAS_URL){
-    document.getElementById('setting-gas-url').value=GAS_URL;
-    document.getElementById('gas-url-apikeys').value=GAS_URL;
-  }
-  const sn=localStorage.getItem('promailer_sender_name');
-  if(sn){document.getElementById('setting-sender-name').value=sn;document.getElementById('from-name').value=sn;}
-  const se=localStorage.getItem('promailer_sender_email');
-  if(se){document.getElementById('setting-sender-email').value=se;document.getElementById('from-email').value=se;}
-  const stored=localStorage.getItem('promailer_contacts');
-  if(stored)contacts=JSON.parse(stored);
-  const sc=localStorage.getItem('promailer_sent_count');
-  if(sc){sentCount=parseInt(sc);document.getElementById('sb-sent').textContent=sentCount;}
-  const sl=localStorage.getItem('promailer_sent_log');
-  if(sl){sentLog=JSON.parse(sl);}
-  const camp=localStorage.getItem('promailer_campaigns');
-  if(camp)campaigns=JSON.parse(camp);
-  const tpls=localStorage.getItem('promailer_templates');
-  if(tpls)templates=JSON.parse(tpls);
+  GAS_URL=localStorage.getItem('pm_gas')||'';
+  if(GAS_URL){document.getElementById('setting-gas-url').value=GAS_URL;document.getElementById('gas-url-apikeys').value=GAS_URL;}
+  const sn=localStorage.getItem('pm_sname');if(sn){document.getElementById('setting-sender-name').value=sn;document.getElementById('from-name').value=sn;}
+  const se=localStorage.getItem('pm_semail');if(se){document.getElementById('setting-sender-email').value=se;document.getElementById('from-email').value=se;}
+  const dl=localStorage.getItem('pm_delay');if(dl)document.getElementById('setting-delay').value=dl;
+  const sc=localStorage.getItem('pm_sent');if(sc){sentCount=parseInt(sc)||0;document.getElementById('sb-sent').textContent=sentCount;}
+  const schc=localStorage.getItem('pm_sched_count');if(schc){scheduledCount=parseInt(schc)||0;document.getElementById('sb-sched').textContent=scheduledCount;}
+  const ct=localStorage.getItem('pm_contacts');if(ct)try{contacts=JSON.parse(ct);}catch{}
+  const cp=localStorage.getItem('pm_campaigns');if(cp)try{campaigns=JSON.parse(cp);}catch{}
+  const tl=localStorage.getItem('pm_templates');if(tl)try{templates=JSON.parse(tl);}catch{}
+  // Restore pending scheduled emails
+  const sq=localStorage.getItem('pm_sched_queue');
+  if(sq){try{JSON.parse(sq).forEach(item=>{const diff=new Date(item.sendAt)-Date.now();if(diff>0)scheduleEmailItem(item,diff);});}catch{}}
   renderContacts();renderCampaigns();renderTemplates();
+  document.getElementById('camp-badge').textContent=campaigns.length;
 }
-function toggleSetting(el){el.classList.toggle('on')}
 
-// ─── TAG INPUT ─────────────────────────────────────────────────────────────
+// ━━━━━ TAG INPUT ━━━━━
 function tagInputKey(e,wrapId){
-  const input=e.target;
-  const val=input.value.trim();
-  if((e.key==='Enter'||e.key===',')&&val){
-    e.preventDefault();
-    addTagToWrap(val.replace(/,$/,''),wrapId);
-    input.value='';
-  } else if(e.key==='Backspace'&&!input.value){
-    const chips=document.querySelectorAll(`#${wrapId} .tag-chip`);
-    if(chips.length){
-      const last=chips[chips.length-1];
-      const email=last.dataset.email;
-      last.remove();
-      removeFromRecipientArray(wrapId,email);
-      updateRecipientList();
-    }
+  const input=e.target,val=input.value.trim();
+  if((e.key==='Enter'||e.key===',')&&val){e.preventDefault();addTagToWrap(val.replace(/,$/,''),wrapId);input.value='';}
+  else if(e.key==='Backspace'&&!input.value){
+    const chips=[...document.querySelectorAll(`#${wrapId} .tag-chip`)];
+    if(chips.length){const last=chips[chips.length-1];const em=last.dataset.email;last.remove();removeFromRecipArr(wrapId,em);updateRecipientList();}
   }
 }
 function addTagToWrap(email,wrapId){
   if(!email.includes('@'))return;
   const wrap=document.getElementById(wrapId);
+  if(wrap.querySelector(`.tag-chip[data-email="${CSS.escape(email)}"]`))return;
   const chip=document.createElement('span');
   chip.className='tag-chip';chip.dataset.email=email;
-  chip.innerHTML=`${email}<span class="rm" onclick="removeTag(this,'${wrapId}')">×</span>`;
+  chip.innerHTML=`${email}<span class="rm" onclick="removeTag(this,'${wrapId}')"><i class="fa-solid fa-xmark"></i></span>`;
   wrap.insertBefore(chip,wrap.querySelector('.tag-input-inner'));
   if(wrapId==='to-tags'){if(!toRecipients.includes(email))toRecipients.push(email);}
   else if(wrapId==='cc-tags'){if(!ccRecipients.includes(email))ccRecipients.push(email);}
   else if(wrapId==='bcc-tags'){if(!bccRecipients.includes(email))bccRecipients.push(email);}
   updateRecipientList();
 }
-function removeTag(rmEl,wrapId){
-  const chip=rmEl.parentElement;
-  const email=chip.dataset.email;
-  chip.remove();
-  removeFromRecipientArray(wrapId,email);
-  updateRecipientList();
-}
-function removeFromRecipientArray(wrapId,email){
+function removeTag(rmEl,wrapId){const chip=rmEl.parentElement;const em=chip.dataset.email;chip.remove();removeFromRecipArr(wrapId,em);updateRecipientList();}
+function removeFromRecipArr(wrapId,email){
   if(wrapId==='to-tags')toRecipients=toRecipients.filter(e=>e!==email);
   else if(wrapId==='cc-tags')ccRecipients=ccRecipients.filter(e=>e!==email);
   else if(wrapId==='bcc-tags')bccRecipients=bccRecipients.filter(e=>e!==email);
 }
 function updateRecipientList(){
-  const list=document.getElementById('recipient-list-display');
-  list.innerHTML='';
-  toRecipients.forEach(e=>{
-    const av=e[0].toUpperCase();
-    list.innerHTML+=`<div class="recipient-item"><div class="avatar">${av}</div><div class="email">${e}</div><span class="rm-btn" onclick="removeRecipient('${e}')">×</span></div>`;
-  });
+  document.getElementById('recipient-list-display').innerHTML=toRecipients.map(e=>`
+    <div class="recipient-item">
+      <div class="avatar">${e[0].toUpperCase()}</div>
+      <div class="remail">${e}</div>
+      <span class="rm-btn" onclick="removeRecipient('${e}')"><i class="fa-solid fa-xmark"></i></span>
+    </div>`).join('');
   document.getElementById('rec-count').textContent=toRecipients.length+' recipient(s)';
 }
 function removeRecipient(email){
   toRecipients=toRecipients.filter(e=>e!==email);
-  const chips=document.querySelectorAll('#to-tags .tag-chip');
-  chips.forEach(c=>{if(c.dataset.email===email)c.remove();});
+  document.querySelectorAll('#to-tags .tag-chip').forEach(c=>{if(c.dataset.email===email)c.remove();});
   updateRecipientList();
 }
 
-// ─── TOOLBAR / EDITOR ─────────────────────────────────────────────────────
-function execCmd(cmd,val=null){
-  document.getElementById('email-body-editor').focus();
-  document.execCommand(cmd,false,val);
-}
-function insertLink(){
-  const url=prompt('Enter URL:','https://');
-  if(url)execCmd('createLink',url);
-}
-function triggerImgUpload(){document.getElementById('img-upload').click()}
+// ━━━━━ TOOLBAR ━━━━━
+function execCmd(cmd,val=null){document.getElementById('email-body-editor').focus();document.execCommand(cmd,false,val);}
+function insertLink(){const url=prompt('Enter URL:','https://');if(url)execCmd('createLink',url);}
+function triggerImgUpload(){document.getElementById('img-upload').click();}
 function insertUploadedImage(e){
   const file=e.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=ev=>{execCmd('insertImage',ev.target.result);toast('Image inserted','success')};
-  reader.readAsDataURL(file);
-  e.target.value='';
+  const r=new FileReader();r.onload=ev=>{execCmd('insertImage',ev.target.result);toast('Image inserted','success');};
+  r.readAsDataURL(file);e.target.value='';
 }
 let htmlMode=false;
 function toggleHtmlMode(){
-  const editor=document.getElementById('email-body-editor');
-  const src=document.getElementById('html-source-editor');
-  const btn=document.getElementById('html-mode-btn');
+  const editor=document.getElementById('email-body-editor'),src=document.getElementById('html-source-editor'),btn=document.getElementById('html-mode-btn');
   htmlMode=!htmlMode;
-  if(htmlMode){
-    src.value=editor.innerHTML;
-    editor.style.display='none';src.style.display='block';
-    btn.classList.add('active');
-  } else {
-    editor.innerHTML=src.value;
-    editor.style.display='block';src.style.display='none';
-    btn.classList.remove('active');
-  }
+  if(htmlMode){src.value=editor.innerHTML;editor.style.display='none';src.style.display='block';btn.classList.add('active');}
+  else{editor.innerHTML=src.value;editor.style.display='block';src.style.display='none';btn.classList.remove('active');}
 }
-function insertVar(v){
-  document.getElementById('email-body-editor').focus();
-  execCmd('insertText',v);
+function insertVar(v){document.getElementById('email-body-editor').focus();execCmd('insertText',v);}
+function previewEmail(){
+  document.getElementById('preview-frame').innerHTML=htmlMode?document.getElementById('html-source-editor').value:document.getElementById('email-body-editor').innerHTML;
+  openModal('preview-modal');
+}
+function setPreviewMode(mode){
+  const w=document.getElementById('preview-frame-wrap');
+  w.style.maxWidth=mode==='mobile'?'375px':'100%';w.style.margin=mode==='mobile'?'0 auto':'';
 }
 
-// ─── COLOR PICKER ─────────────────────────────────────────────────────────
-function toggleColorPicker(btn){
-  const p=document.getElementById('color-picker');
-  p.style.display=p.style.display==='none'?'block':'none';
-}
+// ━━━━━ COLOR PICKER ━━━━━
+function toggleColorPicker(){const p=document.getElementById('color-picker');p.style.display=p.style.display==='none'?'block':'none';}
 function buildColorPicker(){
-  const tc=document.getElementById('text-colors');
-  const bc=document.getElementById('bg-colors');
-  TEXT_COLORS.forEach(c=>{tc.innerHTML+=`<div class="clr" style="background:${c}" onclick="execCmd('foreColor','${c}');document.getElementById('color-picker').style.display='none'" title="${c}"></div>`});
-  BG_COLORS.forEach(c=>{bc.innerHTML+=`<div class="clr" style="background:${c}" onclick="execCmd('hiliteColor','${c}');document.getElementById('color-picker').style.display='none'" title="${c}"></div>`});
+  const tc=document.getElementById('text-colors'),bc=document.getElementById('bg-colors');
+  TEXT_COLORS.forEach(c=>{tc.innerHTML+=`<div class="clr" style="background:${c}" onclick="execCmd('foreColor','${c}');document.getElementById('color-picker').style.display='none'" title="Color"></div>`;});
+  BG_COLORS.forEach(c=>{bc.innerHTML+=`<div class="clr" style="background:${c}" onclick="execCmd('hiliteColor','${c}');document.getElementById('color-picker').style.display='none'" title="Highlight"></div>`;});
 }
 document.addEventListener('click',e=>{
   const cp=document.getElementById('color-picker');
-  if(cp&&!e.target.closest('#color-picker')&&!e.target.closest('[onclick^="toggleColorPicker"]'))cp.style.display='none';
+  if(cp&&!e.target.closest('#color-picker')&&!e.target.title?.includes('Color'))cp.style.display='none';
   const ep=document.getElementById('emoji-panel');
   if(ep&&!e.target.closest('#emoji-panel')&&!e.target.closest('[onclick="toggleEmoji()"]'))ep.classList.remove('open');
 });
 
-// ─── EMOJI ────────────────────────────────────────────────────────────────
-const EMOJIS=['😊','😃','😁','🎉','🔥','💡','✅','❤️','🚀','⭐','💯','🎁','🎯','📧','📨','💌','🛒','💰','🏷️','🎀','📣','📢','💬','🔔','⚡','🌟','💫','✨','🎊','🎈','👋','👍','🙌','💪','🤝','📱','💻','🌐','🔗','📌','📎','🖊️','📝','📋','📊','📈','📉','🗓️','⏰','🕐','🌍','🌎','🌏'];
-function buildEmoji(){
-  const panel=document.getElementById('emoji-panel');
-  EMOJIS.forEach(em=>{panel.innerHTML+=`<span class="em-btn" onclick="insertEmoji('${em}')">${em}</span>`});
-}
-function toggleEmoji(){document.getElementById('emoji-panel').classList.toggle('open')}
-function insertEmoji(em){
-  document.getElementById('email-body-editor').focus();
-  execCmd('insertText',em);
-  document.getElementById('emoji-panel').classList.remove('open');
-}
+// ━━━━━ EMOJI ━━━━━
+const EMOJIS=['😊','😃','🎉','🔥','💡','✅','❤️','🚀','⭐','💯','🎁','🎯','📧','💌','🛒','💰','🏷️','📣','💬','🔔','⚡','🌟','✨','🎊','🎈','👋','👍','🙌','💪','🤝','📱','💻','🌐','🔗','📌','📎','📝','📊','📈','⏰','🌍'];
+function buildEmoji(){const p=document.getElementById('emoji-panel');EMOJIS.forEach(em=>{p.innerHTML+=`<span class="em-btn" onclick="insertEmoji('${em}')">${em}</span>`;});}
+function toggleEmoji(){document.getElementById('emoji-panel').classList.toggle('open');}
+function insertEmoji(em){document.getElementById('email-body-editor').focus();execCmd('insertText',em);document.getElementById('emoji-panel').classList.remove('open');}
 
-// ─── PREVIEW ─────────────────────────────────────────────────────────────
-function previewEmail(){
-  let body=htmlMode?document.getElementById('html-source-editor').value:document.getElementById('email-body-editor').innerHTML;
-  document.getElementById('preview-frame').innerHTML=body;
-  openModal('preview-modal');
-}
-function setPreviewMode(mode){
-  const wrap=document.getElementById('preview-frame-wrap');
-  wrap.style.maxWidth=mode==='mobile'?'375px':'100%';
-  wrap.style.margin=mode==='mobile'?'0 auto':'';
-}
-function updateSubjectPreview(){}
-
-// ─── ATTACHMENTS ─────────────────────────────────────────────────────────
-function handleAttachments(e){
-  Array.from(e.target.files).forEach(f=>{
-    attachments.push(f);renderAttach();
-  });
-  e.target.value='';
-}
-function handleAttachDrop(e){
-  e.preventDefault();
-  Array.from(e.dataTransfer.files).forEach(f=>{attachments.push(f);});
-  renderAttach();
-}
+// ━━━━━ ATTACHMENTS ━━━━━
+function handleAttachments(e){Array.from(e.target.files).forEach(f=>{attachments.push(f);});renderAttach();e.target.value='';}
+function handleAttachDrop(e){e.preventDefault();Array.from(e.dataTransfer.files).forEach(f=>{attachments.push(f);});renderAttach();}
 function renderAttach(){
-  const list=document.getElementById('attach-list');
-  list.innerHTML=attachments.map((f,i)=>`<div class="attach-item">📎<span class="fname">${f.name}</span><span style="color:var(--text2);font-size:.65rem">${(f.size/1024).toFixed(1)}KB</span><button class="tool-btn" onclick="removeAttach(${i})">×</button></div>`).join('');
+  document.getElementById('attach-list').innerHTML=attachments.map((f,i)=>`
+    <div class="attach-item">
+      <i class="fa-solid fa-paperclip" style="color:var(--accent2)"></i>
+      <span class="fname">${f.name}</span>
+      <span style="color:var(--text2);font-size:.62rem">${(f.size/1024).toFixed(1)}KB</span>
+      <button class="tool-btn" onclick="removeAttach(${i})"><i class="fa-solid fa-xmark"></i></button>
+    </div>`).join('');
 }
 function removeAttach(i){attachments.splice(i,1);renderAttach();}
 
-// ─── SCHEDULE ─────────────────────────────────────────────────────────────
+// ━━━━━ SCHEDULE OPTION ━━━━━
 function setSendOpt(el){
   document.querySelectorAll('.opt-row').forEach(o=>o.classList.remove('selected'));
   el.parentElement.classList.add('selected');
   document.getElementById('schedule-datetime').style.display=el.value==='schedule'?'block':'none';
 }
 
-// ─── CSV IMPORT ───────────────────────────────────────────────────────────
+// ━━━━━ CSV IMPORT ━━━━━
 function importCSV(e){
   const file=e.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=ev=>{
-    const lines=ev.target.result.split('\n').filter(l=>l.trim());
+  const r=new FileReader();
+  r.onload=ev=>{
     let added=0;
-    lines.forEach(line=>{
-      const parts=line.split(/[,;\t]/);
-      const email=parts.find(p=>p.includes('@'));
+    ev.target.result.split('\n').filter(l=>l.trim()).forEach(line=>{
+      const email=line.split(/[,;\t]/).find(p=>p.includes('@'));
       if(email){const em=email.trim();if(!toRecipients.includes(em)){addTagToWrap(em,'to-tags');added++;}}
     });
-    toast(`Imported ${added} recipients from CSV`,'success');
+    toast(`Imported ${added} recipients`,'success');
   };
-  reader.readAsText(file);e.target.value='';
+  r.readAsText(file);e.target.value='';
 }
 function importCSVContacts(e){
   const file=e.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=ev=>{
-    const lines=ev.target.result.split('\n').filter(l=>l.trim());
+  const r=new FileReader();
+  r.onload=ev=>{
     let added=0;
-    lines.forEach((line,i)=>{
+    ev.target.result.split('\n').filter(l=>l.trim()).forEach((line,i)=>{
       if(i===0&&!line.includes('@'))return;
       const parts=line.split(/[,;\t]/);
       const email=parts.find(p=>p.includes('@'));
-      if(email){
-        const em=email.trim();
-        if(!contacts.find(c=>c.email===em)){
-          contacts.push({id:Date.now()+i,first:parts[0]||'',last:parts[1]||'',email:em,company:parts[3]||'',city:'',tag:'Imported',selected:false});
-          added++;
-        }
-      }
+      if(email){const em=email.trim();if(!contacts.find(c=>c.email===em)){contacts.push({id:Date.now()+i,first:parts[0]?.trim()||'',last:parts[1]?.trim()||'',email:em,company:parts[3]?.trim()||'',city:'',tag:'Imported',selected:false});added++;}}
     });
-    saveContacts();renderContacts();
-    toast(`Imported ${added} contacts`,'success');
+    saveContacts();renderContacts();toast(`Imported ${added} contacts`,'success');
   };
-  reader.readAsText(file);e.target.value='';
+  r.readAsText(file);e.target.value='';
 }
 
-// ─── CONTACTS ─────────────────────────────────────────────────────────────
+// ━━━━━ CONTACTS ━━━━━
 function addContact(){
   const email=document.getElementById('nc-email').value.trim();
   if(!email||!email.includes('@')){toast('Valid email required','error');return;}
-  if(contacts.find(c=>c.email===email)){toast('Contact already exists','error');return;}
-  contacts.push({
-    id:Date.now(),
-    first:document.getElementById('nc-first').value.trim(),
-    last:document.getElementById('nc-last').value.trim(),
-    email,
-    company:document.getElementById('nc-company').value.trim(),
-    city:document.getElementById('nc-city').value.trim(),
-    tag:document.getElementById('nc-tag').value.trim()||'General',
-    selected:false
-  });
-  saveContacts();renderContacts();
-  closeModal('add-contact-modal');
-  toast('Contact added!','success');
+  if(contacts.find(c=>c.email===email)){toast('Already exists','error');return;}
+  contacts.push({id:Date.now(),first:document.getElementById('nc-first').value.trim(),last:document.getElementById('nc-last').value.trim(),email,company:document.getElementById('nc-company').value.trim(),city:document.getElementById('nc-city').value.trim(),tag:document.getElementById('nc-tag').value.trim()||'General',selected:false});
+  saveContacts();renderContacts();closeModal('add-contact-modal');toast('Contact added!','success');
   ['nc-first','nc-last','nc-email','nc-company','nc-city','nc-tag'].forEach(id=>document.getElementById(id).value='');
 }
-function saveContacts(){localStorage.setItem('promailer_contacts',JSON.stringify(contacts));}
+function saveContacts(){localStorage.setItem('pm_contacts',JSON.stringify(contacts));}
 function renderContacts(filter=''){
   const grid=document.getElementById('contacts-grid');
   const filtered=contacts.filter(c=>!filter||(c.email+c.first+c.last+c.company).toLowerCase().includes(filter.toLowerCase()));
   document.getElementById('contacts-count').textContent=`${filtered.length} of ${contacts.length} contacts`;
+  if(!filtered.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text2)"><i class="fa-solid fa-users" style="font-size:2rem;opacity:.3;display:block;margin-bottom:10px"></i>${contacts.length?'No results':'No contacts yet — add some!'}</div>`;return;}
   grid.innerHTML=filtered.map(c=>`
     <div class="contact-card${c.selected?' selected':''}" onclick="toggleContactSelect(${c.id})">
-      <div class="cb">${c.selected?'✓':''}</div>
+      <div class="cb">${c.selected?'<i class="fa-solid fa-check"></i>':''}</div>
       <div class="av">${(c.first||c.email)[0].toUpperCase()}</div>
       <div class="cn">${c.first} ${c.last}</div>
       <div class="ce">${c.email}</div>
-      ${c.company?`<div class="ce">${c.company}</div>`:''}
+      ${c.company?`<div class="ce"><i class="fa-solid fa-building" style="font-size:.6rem"></i> ${c.company}</div>`:''}
       <span class="ctag">${c.tag}</span>
     </div>`).join('');
 }
 function filterContacts(){renderContacts(document.getElementById('contact-search').value);}
-function toggleContactSelect(id){
-  const c=contacts.find(x=>x.id===id);
-  if(c)c.selected=!c.selected;
-  renderContacts(document.getElementById('contact-search').value);
-}
+function toggleContactSelect(id){const c=contacts.find(x=>x.id===id);if(c)c.selected=!c.selected;renderContacts(document.getElementById('contact-search').value);}
 function addSelectedToCompose(){
   const sel=contacts.filter(c=>c.selected);
   if(!sel.length){toast('Select contacts first','error');return;}
   sel.forEach(c=>addTagToWrap(c.email,'to-tags'));
-  showPanel('compose');
-  toast(`Added ${sel.length} contacts to compose`,'success');
+  showPanel('compose');toast(`Added ${sel.length} contacts`,'success');
 }
 function deleteSelectedContacts(){
   const count=contacts.filter(c=>c.selected).length;
   if(!count){toast('Select contacts first','error');return;}
-  contacts=contacts.filter(c=>!c.selected);
-  saveContacts();renderContacts();
-  toast(`Deleted ${count} contacts`,'info');
+  if(!confirm(`Delete ${count} contact(s)?`))return;
+  contacts=contacts.filter(c=>!c.selected);saveContacts();renderContacts();toast(`Deleted ${count} contacts`,'info');
 }
 function importContactsToCompose(){
   const sel=contacts.filter(c=>c.selected);
-  if(!sel.length){toast('No contacts selected. Select from Contacts tab first.','error');return;}
+  if(!sel.length){
+    if(!contacts.length){toast('No contacts yet. Add some first.','error');return;}
+    contacts.forEach(c=>addTagToWrap(c.email,'to-tags'));
+    toast(`Added all ${contacts.length} contacts`,'info');return;
+  }
   sel.forEach(c=>addTagToWrap(c.email,'to-tags'));
   toast(`Added ${sel.length} contacts`,'success');
 }
 
-// ─── SEND EMAIL ───────────────────────────────────────────────────────────
+// ━━━━━ SEND EMAIL ━━━━━
 async function sendComposedEmail(){
   const sendOpt=document.querySelector('input[name="send-opt"]:checked').value;
-  if(sendOpt==='draft'){saveDraft();return;}
-  if(!GAS_URL){
-    toast('Set your Google Apps Script URL in Settings first!','error');
-    showPanel('settings');return;
-  }
+  if(sendOpt==='draft'){toast('Draft saved locally','info');return;}
+  if(!GAS_URL){toast('Set your GAS URL in Settings first!','error');showPanel('settings');return;}
   const subject=document.getElementById('compose-subject').value.trim();
   const body=htmlMode?document.getElementById('html-source-editor').value:document.getElementById('email-body-editor').innerHTML;
   if(!toRecipients.length){toast('Add at least one recipient','error');return;}
   if(!subject){toast('Subject is required','error');return;}
-  if(!body.trim()||body==='<br>'){toast('Email body cannot be empty','error');return;}
-  const progress=document.getElementById('send-progress');
-  const fill=document.getElementById('send-progress-fill');
-  const status=document.getElementById('compose-status');
-  progress.style.display='block';
-  status.textContent=`Sending to ${toRecipients.length} recipient(s)…`;
-  let successCount=0;const delay=parseInt(document.getElementById('setting-delay')||'1')*1000||1000;
-  for(let i=0;i<toRecipients.length;i++){
-    const rec=toRecipients[i];
-    const pct=Math.round(((i+1)/toRecipients.length)*100);
-    fill.style.width=pct+'%';
-    status.textContent=`Sending ${i+1}/${toRecipients.length}: ${rec}`;
-    try{
-      await fetch(GAS_URL,{method:'POST',mode:'no-cors',cache:'no-cache',headers:{'Content-Type':'application/json'},body:JSON.stringify({recipient:rec,subject,body})});
-      successCount++;
-      logSent(rec,subject,'sent');
-    }catch(err){logSent(rec,subject,'fail');}
-    if(i<toRecipients.length-1)await sleep(delay);
-  }
-  sentCount+=successCount;
-  document.getElementById('sb-sent').textContent=sentCount;
-  localStorage.setItem('promailer_sent_count',sentCount);
-  saveSentLog();
-  fill.style.width='100%';
-  status.textContent=`✅ Done! Sent to ${successCount}/${toRecipients.length}`;
-  toast(`Sent to ${successCount} recipient(s)!`,'success');
-  setTimeout(()=>{progress.style.display='none';fill.style.width='0%';},3000);
-}
-function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
-function logSent(email,subject,status){
-  sentLog.unshift({email,subject,status,time:new Date().toLocaleString()});
-  if(sentLog.length>200)sentLog=sentLog.slice(0,200);
-  renderSentLog();
-}
-function saveSentLog(){localStorage.setItem('promailer_sent_log',JSON.stringify(sentLog));}
-function renderSentLog(){
-  const rows=document.getElementById('recent-rows');
-  if(!rows)return;
-  rows.innerHTML=sentLog.slice(0,20).map(r=>`
-    <div class="table-row">
-      <span>${r.subject}</span><span>${r.email}</span><span>${r.time}</span>
-      <span><span class="status-pill ${r.status==='sent'?'sent':r.status==='fail'?'fail':'sched'}">${r.status}</span></span>
-      <span class="col-actions"><button class="icon-btn" title="Resend" onclick="resend('${r.email}','${r.subject}')">↩</button></span>
-    </div>`).join('');
-}
-function resend(email,subject){
-  addTagToWrap(email,'to-tags');
-  document.getElementById('compose-subject').value=subject;
-  showPanel('compose');toast('Ready to resend','info');
-}
-function saveDraft(){toast('Draft saved locally','info');}
+  if(!body.replace(/<[^>]*>/g,'').trim()){toast('Email body cannot be empty','error');return;}
 
-// ─── QUICK SEND ───────────────────────────────────────────────────────────
+  if(sendOpt==='schedule'){
+    const dt=document.getElementById('schedule-dt').value;
+    if(!dt){toast('Pick a date and time first','error');return;}
+    const sendAt=new Date(dt);
+    if(sendAt<=new Date()){toast('Schedule time must be in the future','error');return;}
+    const diff=sendAt-Date.now();
+    const item={id:Date.now(),recipients:[...toRecipients],subject,body,sendAt:sendAt.toISOString()};
+    const q=getSavedQueue();q.push(item);localStorage.setItem('pm_sched_queue',JSON.stringify(q));
+    scheduleEmailItem(item,diff);
+    scheduledCount++;document.getElementById('sb-sched').textContent=scheduledCount;
+    localStorage.setItem('pm_sched_count',scheduledCount);
+    showScheduledBadge(item,sendAt);
+    toast(`Scheduled for ${sendAt.toLocaleString()}!`,'info',6000);
+    return;
+  }
+
+  await doSend(toRecipients,subject,body,'send-progress','send-progress-fill','compose-status');
+}
+
+function getSavedQueue(){try{return JSON.parse(localStorage.getItem('pm_sched_queue')||'[]');}catch{return[];}}
+
+function scheduleEmailItem(item,delayMs){
+  if(scheduledTimers[item.id])clearTimeout(scheduledTimers[item.id]);
+  scheduledTimers[item.id]=setTimeout(async()=>{
+    await doSend(item.recipients,item.subject,item.body,null,null,null,true);
+    const q=getSavedQueue().filter(i=>i.id!==item.id);localStorage.setItem('pm_sched_queue',JSON.stringify(q));
+    scheduledCount=Math.max(0,scheduledCount-1);document.getElementById('sb-sched').textContent=scheduledCount;
+    localStorage.setItem('pm_sched_count',scheduledCount);
+    toast(`Scheduled email sent: "${item.subject}"!`,'success',6000);
+    hideScheduledBadge(item.id);
+    // Update campaign if linked
+    if(item.campaignId){const c=campaigns.find(x=>x.id===item.campaignId);if(c){c.status='Sent';c.progress=100;localStorage.setItem('pm_campaigns',JSON.stringify(campaigns));renderCampaigns();}}
+  },delayMs);
+}
+
+function showScheduledBadge(item,sendAt){
+  const wrap=document.getElementById('scheduled-queue');wrap.style.display='block';
+  const div=document.createElement('div');div.className='sched-queue';div.id='sq-'+item.id;
+  div.innerHTML=`<span class="sq-icon"><i class="fa-solid fa-clock"></i></span><span class="sq-text">"${item.subject}" → ${sendAt.toLocaleString()}</span><span class="sq-cancel" onclick="cancelScheduled(${item.id})"><i class="fa-solid fa-xmark"></i> Cancel</span>`;
+  wrap.appendChild(div);
+}
+function hideScheduledBadge(id){
+  const el=document.getElementById('sq-'+id);if(el)el.remove();
+  const wrap=document.getElementById('scheduled-queue');if(wrap&&!wrap.children.length)wrap.style.display='none';
+}
+function cancelScheduled(id){
+  clearTimeout(scheduledTimers[id]);delete scheduledTimers[id];
+  const q=getSavedQueue().filter(i=>i.id!==id);localStorage.setItem('pm_sched_queue',JSON.stringify(q));
+  hideScheduledBadge(id);
+  scheduledCount=Math.max(0,scheduledCount-1);document.getElementById('sb-sched').textContent=scheduledCount;
+  localStorage.setItem('pm_sched_count',scheduledCount);
+  toast('Scheduled email cancelled','info');
+}
+
+async function doSend(recipients,subject,body,progressId,fillId,statusId,silent=false){
+  const progress=progressId?document.getElementById(progressId):null;
+  const fill=fillId?document.getElementById(fillId):null;
+  const status=statusId?document.getElementById(statusId):null;
+  const delay=parseInt(localStorage.getItem('pm_delay')||'1')*1000||1000;
+  if(progress)progress.style.display='block';
+  if(status)status.textContent=`Sending to ${recipients.length} recipient(s)…`;
+  let ok=0;
+  for(let i=0;i<recipients.length;i++){
+    const rec=recipients[i];const pct=Math.round(((i+1)/recipients.length)*100);
+    if(fill)fill.style.width=pct+'%';
+    if(status)status.textContent=`Sending ${i+1}/${recipients.length}: ${rec}`;
+    try{await fetch(GAS_URL,{method:'POST',mode:'no-cors',cache:'no-cache',headers:{'Content-Type':'application/json'},body:JSON.stringify({recipient:rec,subject,body})});ok++;}
+    catch(err){console.warn('Send error',rec,err);}
+    if(i<recipients.length-1)await sleep(delay);
+  }
+  sentCount+=ok;document.getElementById('sb-sent').textContent=sentCount;localStorage.setItem('pm_sent',sentCount);
+  if(progress)setTimeout(()=>{progress.style.display='none';if(fill)fill.style.width='0%';},3000);
+  if(status)status.textContent=`Done! Sent to ${ok}/${recipients.length}`;
+  if(!silent)toast(`Sent to ${ok} recipient(s)!`,'success');
+  return ok;
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+// ━━━━━ QUICK SEND ━━━━━
 async function quickSend(){
   if(!GAS_URL){toast('Set GAS URL in Settings','error');return;}
   const to=document.getElementById('qs-to').value.trim();
@@ -1029,66 +1044,191 @@ async function quickSend(){
   document.getElementById('qs-status').textContent='Sending…';
   try{
     await fetch(GAS_URL,{method:'POST',mode:'no-cors',cache:'no-cache',headers:{'Content-Type':'application/json'},body:JSON.stringify({recipient:to,subject:sub,body:msg})});
-    document.getElementById('qs-status').textContent='✅ Sent!';
-    logSent(to,sub,'sent');sentCount++;
-    document.getElementById('sb-sent').textContent=sentCount;
-    localStorage.setItem('promailer_sent_count',sentCount);
-    saveSentLog();
-    toast('Email sent!','success');
+    sentCount++;document.getElementById('sb-sent').textContent=sentCount;localStorage.setItem('pm_sent',sentCount);
+    document.getElementById('qs-status').textContent='Sent!';
+    toast('Quick email sent!','success');
     setTimeout(()=>closeModal('quick-send-modal'),1500);
   }catch(err){document.getElementById('qs-status').textContent='Error: '+err;toast('Send failed','error');}
 }
 
-// ─── CAMPAIGNS ─────────────────────────────────────────────────────────────
+// ━━━━━ CAMPAIGNS ━━━━━
+function getGroupRecipients(group){
+  if(group==='all')return contacts.map(c=>c.email);
+  return contacts.filter(c=>c.tag===group).map(c=>c.email);
+}
+
+function openNewCampaignModal(){
+  // Populate group dropdown
+  const grpSel=document.getElementById('nc-group');
+  const tags=['all',...new Set(contacts.map(c=>c.tag).filter(Boolean))];
+  grpSel.innerHTML=tags.map(t=>`<option value="${t}">${t==='all'?'All Contacts':t}</option>`).join('');
+  grpSel.onchange=updateRecipientPreview;
+  // Populate template dropdown
+  const tplSel=document.getElementById('nc-template');
+  tplSel.innerHTML=`<option value="">None</option>`+templates.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+  updateRecipientPreview();
+  document.getElementById('nc-status').textContent='';
+  openModal('new-campaign-modal');
+}
+
+function loadTemplateBody(){
+  const tplSel=document.getElementById('nc-template');
+  const t=templates.find(x=>x.id==tplSel.value);
+  if(t){
+    document.getElementById('nc-body').value=t.body;
+    if(!document.getElementById('nc-subject').value)document.getElementById('nc-subject').value=t.name;
+  }
+}
+
+function updateRecipientPreview(){
+  const group=document.getElementById('nc-group')?.value||'all';
+  const recs=getGroupRecipients(group);
+  const el=document.getElementById('nc-recipient-preview');
+  if(el)el.textContent=`${recs.length} recipient(s) will receive this campaign`;
+}
+
 function createCampaign(){
   const name=document.getElementById('nc-name').value.trim();
+  const subject=document.getElementById('nc-subject').value.trim();
+  const body=document.getElementById('nc-body').value.trim();
   if(!name){toast('Campaign name required','error');return;}
-  campaigns.unshift({id:Date.now(),name,group:document.getElementById('nc-group').value,template:document.getElementById('nc-template').value,date:document.getElementById('nc-date').value,status:'Scheduled',progress:Math.floor(Math.random()*80)+10});
-  localStorage.setItem('promailer_campaigns',JSON.stringify(campaigns));
+  if(!subject){toast('Subject required','error');return;}
+  if(!body){toast('Message body required','error');return;}
+  const group=document.getElementById('nc-group').value;
+  const dtVal=document.getElementById('nc-date').value;
+  const sendAt=dtVal?new Date(dtVal):null;
+  const recs=getGroupRecipients(group);
+
+  if(sendAt&&sendAt<=new Date()){toast('Schedule time must be in the future','error');return;}
+
+  const status=sendAt?'Scheduled':'Draft';
+  const camp={id:Date.now(),name,subject,body,group,status,progress:0,created:new Date().toISOString(),sendAt:sendAt?sendAt.toISOString():null,sentCount:0};
+  campaigns.unshift(camp);
+  localStorage.setItem('pm_campaigns',JSON.stringify(campaigns));
   document.getElementById('camp-badge').textContent=campaigns.length;
-  renderCampaigns();closeModal('new-campaign-modal');toast('Campaign created!','success');
-  document.getElementById('nc-name').value='';
+  renderCampaigns();
+
+  if(sendAt&&sendAt>new Date()){
+    const diff=sendAt-Date.now();
+    const item={id:camp.id,recipients:recs,subject,body,sendAt:sendAt.toISOString(),campaignId:camp.id};
+    const q=getSavedQueue();q.push(item);localStorage.setItem('pm_sched_queue',JSON.stringify(q));
+    scheduleEmailItem(item,diff);
+    scheduledCount++;document.getElementById('sb-sched').textContent=scheduledCount;
+    localStorage.setItem('pm_sched_count',scheduledCount);
+    toast(`Campaign scheduled for ${sendAt.toLocaleString()}!`,'info',6000);
+  }else{
+    toast('Campaign created! Open it to launch.','success');
+  }
+  closeModal('new-campaign-modal');
+  ['nc-name','nc-subject','nc-body'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('nc-date').value='';
 }
-const CAMP_ICONS=['📧','🚀','🎯','💌','📣','🛒','🎁','⭐'];
-const CAMP_COLORS=['#7c5cfc','#fc5c7c','#5cfcb4','#fc5cdb','#5cb4fc','#fcb45c'];
+
 function renderCampaigns(){
   const list=document.getElementById('campaigns-list');
+  const empty=document.getElementById('campaigns-empty');
   if(!list)return;
-  if(!campaigns.length){list.innerHTML='<div style="text-align:center;color:var(--text2);padding:40px">No campaigns yet. Create one!</div>';return;}
-  list.innerHTML=campaigns.map((c,i)=>`
+  if(!campaigns.length){list.innerHTML='';if(empty)empty.style.display='block';return;}
+  if(empty)empty.style.display='none';
+  list.innerHTML=campaigns.map((c,i)=>{
+    const recs=getGroupRecipients(c.group);
+    const statusClass={Sent:'sent',Active:'active',Scheduled:'sched',Draft:'draft'}[c.status]||'draft';
+    const ic=CAMP_ICONS[i%CAMP_ICONS.length];
+    const col=COLORS[i%COLORS.length];
+    return `
     <div class="campaign-row">
-      <div class="camp-icon" style="background:${CAMP_COLORS[i%CAMP_COLORS.length]}22;color:${CAMP_COLORS[i%CAMP_COLORS.length]}">${CAMP_ICONS[i%CAMP_ICONS.length]}</div>
+      <div class="camp-icon" style="background:${col}22;color:${col}"><i class="fa-solid ${ic}"></i></div>
       <div>
         <div class="camp-name">${c.name}</div>
-        <div class="camp-meta">${c.group} · ${c.template} · ${c.date||'No date set'}</div>
+        <div class="camp-meta">
+          ${c.group==='all'?'All Contacts':c.group} &middot; ${recs.length} recipients
+          ${c.sendAt?' &middot; '+new Date(c.sendAt).toLocaleString():''}
+          ${c.sentCount?' &middot; <span style="color:var(--accent3)">'+c.sentCount+' sent</span>':''}
+        </div>
         <div class="progress-bar"><div class="progress-fill" style="width:${c.progress}%"></div></div>
       </div>
-      <span class="status-pill ${c.status==='Active'?'open':c.status==='Sent'?'sent':'sched'}">${c.status}</span>
+      <span class="status-pill ${statusClass}">${c.status}</span>
       <div class="col-actions">
-        <button class="icon-btn" onclick="launchCampaign(${c.id})" title="Launch">🚀</button>
-        <button class="icon-btn btn-danger" onclick="deleteCampaign(${c.id})" title="Delete">🗑</button>
+        <button class="icon-btn success" onclick="openCampaignDetail(${c.id})" title="View / Launch"><i class="fa-solid fa-eye"></i></button>
+        <button class="icon-btn danger" onclick="deleteCampaign(${c.id})" title="Delete"><i class="fa-solid fa-trash"></i></button>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
-function launchCampaign(id){
-  const c=campaigns.find(x=>x.id===id);if(c){c.status='Active';c.progress=100;}
-  localStorage.setItem('promailer_campaigns',JSON.stringify(campaigns));
-  renderCampaigns();toast('Campaign launched!','success');
+
+function openCampaignDetail(id){
+  const c=campaigns.find(x=>x.id===id);if(!c)return;
+  currentCampaignId=id;
+  const recs=getGroupRecipients(c.group);
+  document.getElementById('cdm-title').innerHTML=`<i class="fa-solid fa-rocket"></i> ${c.name}`;
+  const btn=document.getElementById('cdm-launch-btn');
+  btn.disabled=c.status==='Sent'||c.status==='Active';
+  btn.innerHTML=c.status==='Sent'?'<i class="fa-solid fa-check"></i> Already Sent':(c.status==='Active'?'<i class="fa-solid fa-spinner fa-spin"></i> Sending…':'<i class="fa-solid fa-rocket"></i> Launch Now');
+  document.getElementById('cdm-status').textContent='';
+  document.getElementById('cdm-progress').style.display='none';
+  document.getElementById('cdm-progress-fill').style.width='0%';
+  const statusClass={Sent:'sent',Active:'active',Scheduled:'sched',Draft:'draft'}[c.status]||'draft';
+  document.getElementById('cdm-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.8rem;margin-bottom:12px">
+      <span style="color:var(--text2)">Subject:</span><span>${c.subject}</span>
+      <span style="color:var(--text2)">Group:</span><span>${c.group==='all'?'All Contacts':c.group} <span style="color:var(--text2)">(${recs.length} recipients)</span></span>
+      <span style="color:var(--text2)">Status:</span><span><span class="status-pill ${statusClass}">${c.status}</span></span>
+      <span style="color:var(--text2)">Created:</span><span>${new Date(c.created).toLocaleString()}</span>
+      ${c.sendAt?`<span style="color:var(--text2)">Scheduled:</span><span style="color:#fc5cdb">${new Date(c.sendAt).toLocaleString()}</span>`:''}
+      ${c.sentCount?`<span style="color:var(--text2)">Sent to:</span><span style="color:var(--accent3)">${c.sentCount} recipients</span>`:''}
+    </div>
+    <div style="background:var(--surface2);border-radius:8px;padding:10px;max-height:100px;overflow-y:auto;font-size:.72rem;color:var(--text2);font-family:Space Mono,monospace;margin-bottom:10px">${c.body.substring(0,300)}${c.body.length>300?'…':''}</div>
+    ${recs.length?`<div style="font-size:.7rem;color:var(--text2)"><i class="fa-solid fa-envelope"></i> ${recs.slice(0,4).join(', ')}${recs.length>4?` +${recs.length-4} more`:''}</div>`:`<div style="color:var(--accent2);font-size:.76rem"><i class="fa-solid fa-triangle-exclamation"></i> No contacts in this group yet. Add contacts with this tag first.</div>`}`;
+  openModal('campaign-detail-modal');
 }
+
+async function launchCurrentCampaign(){
+  const c=campaigns.find(x=>x.id===currentCampaignId);if(!c)return;
+  if(c.status==='Sent'){toast('This campaign was already sent','info');return;}
+  if(!GAS_URL){toast('Set GAS URL in Settings first','error');closeModal('campaign-detail-modal');showPanel('settings');return;}
+  const recs=getGroupRecipients(c.group);
+  if(!recs.length){toast('No recipients in this group. Add contacts with that group tag first.','error');return;}
+  c.status='Active';c.progress=0;renderCampaigns();
+  const btn=document.getElementById('cdm-launch-btn');
+  btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+  document.getElementById('cdm-progress').style.display='block';
+  const fill=document.getElementById('cdm-progress-fill');
+  const status=document.getElementById('cdm-status');
+  const delay=parseInt(localStorage.getItem('pm_delay')||'1')*1000||1000;
+  let ok=0;
+  for(let i=0;i<recs.length;i++){
+    const rec=recs[i];const pct=Math.round(((i+1)/recs.length)*100);
+    fill.style.width=pct+'%';c.progress=pct;
+    status.textContent=`Sending ${i+1}/${recs.length}: ${rec}`;
+    try{await fetch(GAS_URL,{method:'POST',mode:'no-cors',cache:'no-cache',headers:{'Content-Type':'application/json'},body:JSON.stringify({recipient:rec,subject:c.subject,body:c.body})});ok++;}
+    catch(err){console.warn(err);}
+    if(i<recs.length-1)await sleep(delay);
+  }
+  c.status='Sent';c.progress=100;c.sentCount=ok;
+  sentCount+=ok;document.getElementById('sb-sent').textContent=sentCount;localStorage.setItem('pm_sent',sentCount);
+  localStorage.setItem('pm_campaigns',JSON.stringify(campaigns));
+  renderCampaigns();
+  status.textContent=`Done! Sent to ${ok}/${recs.length} recipients.`;
+  btn.innerHTML='<i class="fa-solid fa-check"></i> Sent';
+  toast(`Campaign "${c.name}" sent to ${ok} recipients!`,'success',6000);
+}
+
 function deleteCampaign(id){
+  if(!confirm('Delete this campaign?'))return;
   campaigns=campaigns.filter(c=>c.id!==id);
-  localStorage.setItem('promailer_campaigns',JSON.stringify(campaigns));
+  localStorage.setItem('pm_campaigns',JSON.stringify(campaigns));
+  document.getElementById('camp-badge').textContent=campaigns.length;
   renderCampaigns();toast('Campaign deleted','info');
 }
 
-// ─── TEMPLATES ─────────────────────────────────────────────────────────────
+// ━━━━━ TEMPLATES ━━━━━
 const DEFAULT_TEMPLATES=[
-  {id:1,name:'Promo Blast',cat:'Promo',emoji:'🔥',color:'#fc5c7c',body:'<h2>🔥 Special Offer for {{first_name}}!</h2><p>Don\'t miss out on our exclusive deal this week.</p><a href="#">Shop Now →</a>'},
-  {id:2,name:'Newsletter',cat:'Newsletter',emoji:'📰',color:'#7c5cfc',body:'<h2>📰 This Week\'s Digest</h2><p>Hello {{first_name}}, here\'s what happened this week…</p>'},
-  {id:3,name:'Welcome',cat:'Welcome',emoji:'👋',color:'#5cfcb4',body:'<h2>Welcome, {{first_name}}! 👋</h2><p>We\'re so glad you\'re here. Get started by exploring our platform.</p>'},
-  {id:4,name:'Flash Sale',cat:'Promo',emoji:'⚡',color:'#fcb45c',body:'<h2>⚡ 24-Hour Flash Sale!</h2><p>{{first_name}}, your exclusive 40% off code: <strong>FLASH40</strong></p>'},
-  {id:5,name:'Re-engage',cat:'Promo',emoji:'💌',color:'#fc5cdb',body:'<h2>We miss you, {{first_name}}!</h2><p>It\'s been a while. Here\'s 20% off to come back.</p>'},
-  {id:6,name:'Announcement',cat:'Announcement',emoji:'📣',color:'#5cb4fc',body:'<h2>📣 Big Announcement!</h2><p>Hey {{first_name}}, we have exciting news to share…</p>'},
+  {id:1,name:'Promo Blast',cat:'Promo',icon:'fa-fire',color:'#fc5c7c',body:'<h2 style="color:#fc5c7c">Special Offer for {{first_name}}!</h2><p>Don\'t miss our exclusive deal this week.</p><p style="margin-top:16px"><a href="#" style="background:#fc5c7c;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:700">Shop Now</a></p>'},
+  {id:2,name:'Newsletter',cat:'Newsletter',icon:'fa-newspaper',color:'#7c5cfc',body:'<h2 style="color:#7c5cfc">This Week\'s Digest</h2><p>Hello {{first_name}}, here\'s what\'s new this week…</p>'},
+  {id:3,name:'Welcome',cat:'Welcome',icon:'fa-hand-wave',color:'#5cfcb4',body:'<h2 style="color:#5cfcb4">Welcome, {{first_name}}!</h2><p>We\'re so glad you\'re here. Let\'s get you started.</p>'},
+  {id:4,name:'Flash Sale',cat:'Promo',icon:'fa-bolt',color:'#fcb45c',body:'<h2 style="color:#fcb45c">24-Hour Flash Sale!</h2><p>{{first_name}}, use code <strong>FLASH40</strong> for 40% off — today only!</p>'},
+  {id:5,name:'Re-engage',cat:'Promo',icon:'fa-heart',color:'#fc5cdb',body:'<h2 style="color:#fc5cdb">We miss you, {{first_name}}!</h2><p>It\'s been a while. Here\'s 20% off to welcome you back.</p>'},
+  {id:6,name:'Announcement',cat:'Announcement',icon:'fa-bullhorn',color:'#5cb4fc',body:'<h2 style="color:#5cb4fc">Big Announcement!</h2><p>Hey {{first_name}}, we have exciting news to share with you…</p>'},
 ];
 function initTemplates(){if(!templates.length)templates=[...DEFAULT_TEMPLATES];}
 function createTemplate(){
@@ -1096,23 +1236,22 @@ function createTemplate(){
   const cat=document.getElementById('nt-cat').value;
   const body=document.getElementById('nt-body').value.trim();
   if(!name){toast('Template name required','error');return;}
-  templates.push({id:Date.now(),name,cat,emoji:'✉️',color:COLORS[templates.length%COLORS.length],body});
-  localStorage.setItem('promailer_templates',JSON.stringify(templates));
+  templates.push({id:Date.now(),name,cat,icon:'fa-envelope',color:COLORS[templates.length%COLORS.length],body});
+  localStorage.setItem('pm_templates',JSON.stringify(templates));
   renderTemplates();closeModal('new-template-modal');toast('Template saved!','success');
   document.getElementById('nt-name').value='';document.getElementById('nt-body').value='';
 }
 function renderTemplates(){
-  const grid=document.getElementById('templates-grid');
-  if(!grid)return;
+  const grid=document.getElementById('templates-grid');if(!grid)return;
   grid.innerHTML=templates.map(t=>`
     <div class="tpl-card">
-      <div class="tpl-preview" style="background:${t.color}22;color:${t.color}">${t.emoji}</div>
+      <div class="tpl-preview" style="background:${t.color}22;color:${t.color}"><i class="fa-solid ${t.icon||'fa-envelope'}" style="font-size:2.2rem"></i></div>
       <div class="tpl-info">
         <div class="tpl-name">${t.name}</div>
         <div class="tpl-desc">${t.cat}</div>
         <div class="tpl-actions">
-          <button class="btn btn-ghost" style="flex:1;padding:6px" onclick="useTemplate(${t.id})">Use</button>
-          <button class="btn btn-danger" style="padding:6px 10px" onclick="deleteTemplate(${t.id})">🗑</button>
+          <button class="btn btn-ghost" style="flex:1;padding:6px;justify-content:center;font-size:.72rem" onclick="useTemplate(${t.id})"><i class="fa-solid fa-pen-to-square"></i> Use</button>
+          <button class="btn btn-danger" style="padding:6px 10px" onclick="deleteTemplate(${t.id})"><i class="fa-solid fa-trash"></i></button>
         </div>
       </div>
     </div>`).join('');
@@ -1124,39 +1263,38 @@ function useTemplate(id){
   showPanel('compose');toast('Template loaded!','success');
 }
 function deleteTemplate(id){
+  if(!confirm('Delete this template?'))return;
   templates=templates.filter(t=>t.id!==id);
-  localStorage.setItem('promailer_templates',JSON.stringify(templates));
+  localStorage.setItem('pm_templates',JSON.stringify(templates));
   renderTemplates();toast('Template deleted','info');
 }
 
-// ─── INBOX ────────────────────────────────────────────────────────────────
+// ━━━━━ INBOX ━━━━━
 const INBOX_SAMPLE=[
   {from:'client@example.com',subject:'Re: Your Promo',time:'2h ago',preview:'Thanks for the offer! I\'m interested…'},
   {from:'leads@corp.io',subject:'Question about pricing',time:'5h ago',preview:'Could you clarify the enterprise plan?'},
   {from:'newsletter@sub.com',subject:'Re: Newsletter',time:'1d ago',preview:'Please unsubscribe me from the list.'},
-  {from:'vip@customer.com',subject:'Love the product!',time:'2d ago',preview:'Hi, just wanted to say your emails are great!'},
+  {from:'vip@customer.com',subject:'Love the product!',time:'2d ago',preview:'Your emails are always so well-written!'},
 ];
 function renderInbox(){
-  const list=document.getElementById('inbox-list');
-  if(!list)return;
+  const list=document.getElementById('inbox-list');if(!list)return;
   list.innerHTML=INBOX_SAMPLE.map(m=>`
-    <div style="background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px 18px;cursor:pointer;transition:.2s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">
+    <div class="inbox-item">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px">
-        <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:.75rem;font-weight:700">${m.from[0].toUpperCase()}</div>
-        <div style="flex:1"><div style="font-size:.83rem;font-weight:700">${m.from}</div><div style="font-size:.72rem;color:var(--text2)">${m.time}</div></div>
-        <button class="btn btn-ghost" style="padding:5px 10px;font-size:.7rem" onclick="replyTo('${m.from}','Re: ${m.subject}')">Reply</button>
+        <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0">${m.from[0].toUpperCase()}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:.82rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.from}</div>
+          <div style="font-size:.68rem;color:var(--text2)">${m.time}</div>
+        </div>
+        <button class="btn btn-ghost" style="padding:5px 10px;font-size:.7rem;flex-shrink:0" onclick="replyTo('${m.from}','Re: ${m.subject}')"><i class="fa-solid fa-reply"></i> Reply</button>
       </div>
-      <div style="font-size:.82rem;font-weight:600">${m.subject}</div>
-      <div style="font-size:.75rem;color:var(--text2);margin-top:3px">${m.preview}</div>
+      <div style="font-size:.8rem;font-weight:600">${m.subject}</div>
+      <div style="font-size:.72rem;color:var(--text2);margin-top:3px">${m.preview}</div>
     </div>`).join('');
 }
-function replyTo(email,subject){
-  addTagToWrap(email,'to-tags');
-  document.getElementById('compose-subject').value=subject;
-  showPanel('compose');toast('Ready to reply','info');
-}
+function replyTo(email,subject){addTagToWrap(email,'to-tags');document.getElementById('compose-subject').value=subject;showPanel('compose');toast('Ready to reply','info');}
 
-// ─── INIT ─────────────────────────────────────────────────────────────────
+// ━━━━━ INIT ━━━━━
 window.addEventListener('load',()=>{
   loadSettings();
   initTemplates();
